@@ -19,12 +19,16 @@ gsap.ticker.lagSmoothing(0);
 const Hero = () => {
     
     useEffect(() => {
+        // Smooth fade-in animation for hero entry
+        gsap.set('.hero', { opacity: 0 })
+        gsap.to('.hero', { opacity: 1, duration: 1.2, ease: 'power2.out' })
         // Set initial states using refs and React-friendly selectors
         const heroImgContainer = document.querySelector(".hero-img-container") as HTMLElement | null;
         const heroImgLogo = document.querySelector(".hero-img-logo") as HTMLElement | null;
         const heroImgCopy = document.querySelector(".hero-img-copy") as HTMLElement | null;
         const fadeOverlay = document.querySelector(".fade-overlay") as HTMLElement | null;
         const svgOverlay = document.querySelector(".overlay") as HTMLElement | null;
+        const overlayCopy = document.querySelector(".overlay-copy") as HTMLElement | null;
         const logoContainer = document.querySelector(".logo-container") as HTMLElement | null;
         const logoMask = document.getElementById("logoMask") as SVGPathElement | null;
 
@@ -35,6 +39,7 @@ const Hero = () => {
         gsap.set([heroImgLogo, heroImgCopy], { opacity: 1 });
         gsap.set(fadeOverlay, { opacity: 0 });
         gsap.set(svgOverlay, { scale: initialOverlayScale });
+        gsap.set(overlayCopy, { scale: 1, opacity: 0 });
 
         // Set logo mask data
         if (logoMask) {
@@ -104,6 +109,28 @@ const Hero = () => {
                         gsap.set(fadeOverlay, { opacity: fadeOverlayOpacity });
                     }
                 }
+                if (overlayCopy) {
+                    if (scrollProgress >= 0.6 && scrollProgress <= 0.85) {
+                        const overlayCopyRevealProgress = (scrollProgress - 0.6) * (1 / 0.25);
+                        
+                        const gradientSpread = 100;
+                        const gradientBottomPosition = 240 - overlayCopyRevealProgress * 280;
+                        const gradientTopPosition = gradientBottomPosition - gradientSpread;
+                        const overlayCopyScale = 1.25 - 0.25 * overlayCopyRevealProgress;
+                        
+                        overlayCopy.style.background = `linear-gradient(to bottom, transparent ${gradientTopPosition}%, rgba(255, 255, 255, 1) ${gradientBottomPosition}%, rgba(255, 255, 255, 1) 100%)`;
+                        overlayCopy.style.backgroundClip = "text";
+                        
+                        gsap.set(overlayCopy, {
+                            scale: overlayCopyScale,
+                            opacity: overlayCopyRevealProgress,
+                        });
+                    } else if (scrollProgress < 0.6) {
+                        gsap.set(overlayCopy, {
+                            opacity: 0,
+                        });
+                    }
+                }
             },
         });
 
@@ -128,7 +155,12 @@ const Hero = () => {
                 <img src={maher} alt="" />
 
                 <div className="hero-img-copy">
-                    <p>Scroll down to reveal</p>
+                    <p>Scroll down</p>
+                    <div className="scroll-arrow">
+                        <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
+                            <path d="M8 2L8 16M8 16L3 11M8 16L13 11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                    </div>
                 </div>
             </div>
 
@@ -147,7 +179,13 @@ const Hero = () => {
             </div>
 
             <div className="logo-container" ></div>
-
+            <div className="overlay-copy">
+                <h1>
+                    Web Developer <br/>
+                    Data Scientist <br/>
+                    & Designer
+                </h1>
+            </div>
         </section>
 
         <section className="outro">
