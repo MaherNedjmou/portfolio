@@ -1,6 +1,159 @@
+import { useEffect } from 'react'
+import bg from '../assets/maher_hero.jpg'
+import logo from '../assets/logo.png'
+import maher from '../assets/maher_hero.png'
+import { logoData } from '../assets/logo'
+import gsap from 'gsap'
+import scrollTrigger from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+import "../styles/hero_outro.css"
+
+gsap.registerPlugin(scrollTrigger);
+
+const lenis = new Lenis();
+lenis.on('scroll', scrollTrigger.update);
+gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+});
+gsap.ticker.lagSmoothing(0);
 const Hero = () => {
+    
+    useEffect(() => {
+        // Set initial states using refs and React-friendly selectors
+        const heroImgContainer = document.querySelector(".hero-img-container") as HTMLElement | null;
+        const heroImgLogo = document.querySelector(".hero-img-logo") as HTMLElement | null;
+        const heroImgCopy = document.querySelector(".hero-img-copy") as HTMLElement | null;
+        const fadeOverlay = document.querySelector(".fade-overlay") as HTMLElement | null;
+        const svgOverlay = document.querySelector(".overlay") as HTMLElement | null;
+        const logoContainer = document.querySelector(".logo-container") as HTMLElement | null;
+        const logoMask = document.getElementById("logoMask") as SVGPathElement | null;
+
+        const initialOverlayScale = 350;
+
+        // Set initial states
+        gsap.set(heroImgContainer, { scale: 1.5, opacity: 1 });
+        gsap.set([heroImgLogo, heroImgCopy], { opacity: 1 });
+        gsap.set(fadeOverlay, { opacity: 0 });
+        gsap.set(svgOverlay, { scale: initialOverlayScale });
+
+        // Set logo mask data
+        if (logoMask) {
+            logoMask.setAttribute("d", logoData);
+        }
+
+        // Logo scaling calculations
+        if (logoContainer && logoMask) {
+            const logoDimensions = logoContainer.getBoundingClientRect();
+            const logoBoundingBox = logoMask.getBBox();
+
+            const horizontalScaleRatio = logoDimensions.width / logoBoundingBox.width;
+            const verticalScaleRatio = logoDimensions.height / logoBoundingBox.height;
+            const logoScaleFactor = Math.min(horizontalScaleRatio, verticalScaleRatio);
+
+            const logoHorizontalPosition =
+                logoDimensions.left +
+                (logoDimensions.width - logoBoundingBox.width * logoScaleFactor) / 2 -
+                logoBoundingBox.x * logoScaleFactor;
+
+            const logoVerticalPosition =
+                logoDimensions.top +
+                (logoDimensions.height - logoBoundingBox.height * logoScaleFactor) / 2;
+
+            logoMask.setAttribute(
+                "transform",
+                `translate(${logoHorizontalPosition}, ${logoVerticalPosition}) scale(${logoScaleFactor})`
+            );
+        }
+
+        // ScrollTrigger setup
+        const trigger = scrollTrigger.create({
+            trigger: ".hero",
+            start: "top top",
+            end: `${window.innerHeight * 5}px`,
+            pin: true,
+            pinSpacing: true,
+            scrub: 1,
+            onUpdate: (self) => {
+                const scrollProgress = self.progress;
+                const fadeOpacity = 1 - scrollProgress * (1 / 0.15);
+
+                if (heroImgLogo && heroImgCopy) {
+                    if (scrollProgress < 0.15) {
+                        gsap.set([heroImgLogo, heroImgCopy], { opacity: fadeOpacity });
+                    } else {
+                        gsap.set([heroImgLogo, heroImgCopy], { opacity: 0 });
+                    }
+                }
+
+                if (heroImgContainer && svgOverlay && fadeOverlay) {
+                    if (scrollProgress < 0.85) {
+                        const normalizedProgress = scrollProgress * (1 / 0.85);
+                        const heroImgContainerScale = 1.5 - 0.5 * normalizedProgress;
+                        const overlayScale =
+                            initialOverlayScale *
+                            Math.pow(1 / initialOverlayScale, normalizedProgress);
+                        let fadeOverlayOpacity = 0;
+
+                        gsap.set(heroImgContainer, { scale: heroImgContainerScale });
+                        gsap.set(svgOverlay, { scale: overlayScale });
+
+                        if (scrollProgress >= 0.25) {
+                            fadeOverlayOpacity = Math.min(1, (scrollProgress - 0.25) * (1 / 0.4));
+                        }
+
+                        gsap.set(fadeOverlay, { opacity: fadeOverlayOpacity });
+                    }
+                }
+            },
+        });
+
+        scrollTrigger.refresh();
+
+        return () => {
+            trigger.kill();
+        };
+    }, []);
+    
     return (
-        <div>Hero</div>
+    <>
+        <section className="hero">
+
+            <div className="hero-img-container">
+                <img src={bg} alt="" />
+
+                <div className="hero-img-logo">
+                    <img src={logo} alt="" />
+                </div>
+
+                <img src={maher} alt="" />
+
+                <div className="hero-img-copy">
+                    <p>Scroll down to reveal</p>
+                </div>
+            </div>
+
+            <div className="fade-overlay">
+                <div className="overlay">
+                    <svg width="100%" height="100%">
+                        <defs>
+                            <mask id="logoRevealMask">
+                                <rect width="100%" height="100%" fill="white" />
+                                <path id='logoMask' d={logoData}></path>
+                            </mask>
+                        </defs>
+                        <rect width="100%" height="100%" fill="#111117" mask="url(#logoRevealMask)" />
+                    </svg>
+                </div>
+            </div>
+
+            <div className="logo-container" ></div>
+
+        </section>
+
+        <section className="outro">
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        </section>
+    </>
     )
 }
 
