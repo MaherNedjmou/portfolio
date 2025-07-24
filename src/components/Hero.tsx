@@ -182,15 +182,15 @@ const Hero = () => {
             <div className="overlay-copy">
                 <h1>
                     Web Developer <br/>
-                    Data Scientist <br/>
+                    AI/ML Engineer <br/>
                     & Designer
                 </h1>
             </div>
         </section>
 
-        <section className="outro">
+        {/* <section className="outro">
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-        </section>
+        </section> */}
     </>
     )
 }
