@@ -1,6 +1,14 @@
+:root {
+    --dark-gray: #273721;
+    --blue-sky: #456F77;
+    --gray-yellow-green: #656E45;
+    --gray-orange: #B7A383;
+    --light-azure: #C6D0D4;
+    --black-bg: #111117;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-

@@ -74,7 +74,7 @@ const Hero = () => {
         const trigger = scrollTrigger.create({
             trigger: ".hero",
             start: "top top",
-            end: `${window.innerHeight * 5}px`,
+            end: `${window.innerHeight * 2.2}px`,
             pin: true,
             pinSpacing: true,
             scrub: 1,
@@ -110,6 +110,8 @@ const Hero = () => {
                     }
                 }
                 if (overlayCopy) {
+                    const h1Element = overlayCopy.querySelector('h1') as HTMLElement | null;
+                    
                     if (scrollProgress >= 0.6 && scrollProgress <= 0.85) {
                         const overlayCopyRevealProgress = (scrollProgress - 0.6) * (1 / 0.25);
                         
@@ -118,14 +120,28 @@ const Hero = () => {
                         const gradientTopPosition = gradientBottomPosition - gradientSpread;
                         const overlayCopyScale = 1.25 - 0.25 * overlayCopyRevealProgress;
                         
-                        overlayCopy.style.background = `linear-gradient(to bottom, transparent ${gradientTopPosition}%, rgba(255, 255, 255, 1) ${gradientBottomPosition}%, rgba(255, 255, 255, 1) 100%)`;
-                        overlayCopy.style.backgroundClip = "text";
+                        if (h1Element) {
+                            h1Element.style.background = `linear-gradient(135deg, var(--dark-gray) 0%, var(--blue-sky) 25%, var(--gray-yellow-green) 50%, var(--gray-orange) 75%, var(--light-azure) 100%)`;
+                            h1Element.style.backgroundClip = "text";
+                            h1Element.style.webkitBackgroundClip = "text";
+                            h1Element.style.color = "transparent";
+                            h1Element.style.maskImage = `linear-gradient(to bottom, transparent ${gradientTopPosition}%, black ${gradientBottomPosition}%, black 100%)`;
+                            h1Element.style.webkitMaskImage = `linear-gradient(to bottom, transparent ${gradientTopPosition}%, black ${gradientBottomPosition}%, black 100%)`;
+                        }
                         
                         gsap.set(overlayCopy, {
                             scale: overlayCopyScale,
-                            opacity: overlayCopyRevealProgress,
+                            opacity: 1,
                         });
                     } else if (scrollProgress < 0.6) {
+                        if (h1Element) {
+                            h1Element.style.background = "";
+                            h1Element.style.backgroundClip = "";
+                            h1Element.style.webkitBackgroundClip = "";
+                            h1Element.style.color = "";
+                            h1Element.style.maskImage = "";
+                            h1Element.style.webkitMaskImage = "";
+                        }
                         gsap.set(overlayCopy, {
                             opacity: 0,
                         });
@@ -134,7 +150,7 @@ const Hero = () => {
             },
         });
 
-        scrollTrigger.refresh();
+        scrollTrigger.refresh(); 
 
         return () => {
             trigger.kill();
@@ -187,10 +203,6 @@ const Hero = () => {
                 </h1>
             </div>
         </section>
-
-        {/* <section className="outro">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-        </section> */}
     </>
     )
 }

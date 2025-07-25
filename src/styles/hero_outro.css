@@ -186,11 +186,6 @@ section {
     font-size: 3.5rem;
 }
 
-.outro {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
 
 @media (max-width: 900px) {
     .overlay-copy h1 {

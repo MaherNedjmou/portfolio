@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import './App.css'
-import Hero from './components/Hero'
 import LoadingScreen from './components/LoadingScreen'
+import Hero from './components/Hero'
+import About from './components/About'
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
@@ -14,6 +15,7 @@ function App() {
     <>
       {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
       {!isLoading && <Hero />}
+      {!isLoading && <About />}
     </>
   )
 }
