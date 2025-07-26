@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import MouseSpotlight from './components/MouseSpotlight'
 import LoadingScreen from './components/LoadingScreen'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -13,9 +14,12 @@ function App() {
 
   return (
     <>
-      {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
+      {/* {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
       {!isLoading && <Hero />}
-      {!isLoading && <About />}
+      {!isLoading && <About />} */}
+      <MouseSpotlight />
+      <Hero />
+      <About />
     </>
   )
 }
