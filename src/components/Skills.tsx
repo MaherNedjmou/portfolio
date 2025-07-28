@@ -45,7 +45,7 @@ const Skills = () => {
 
       <div className="skills-content">
         <h2 className={`skills-title${isVisible ? " skills-title-animate" : ""}`}>
-          My Skills
+          My <span className="highlight">Skills</span>
         </h2>
         
         <div className={`skills-subtitle${isVisible ? " skills-subtitle-animate" : ""}`}>
