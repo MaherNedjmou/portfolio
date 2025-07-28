@@ -3,7 +3,8 @@ import './App.css'
 import MouseSpotlight from './components/MouseSpotlight'
 import LoadingScreen from './components/LoadingScreen'
 import Hero from './components/Hero'
-import About from './components/About'
+import About from './components/About' 
+import Skills from './components/Skills'
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
@@ -20,6 +21,7 @@ function App() {
       <MouseSpotlight />
       <Hero />
       <About />
+      <Skills />
     </>
   )
 }

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import maherAbout from '../assets/maher_about.png'
 import reactIcon from '../assets/reactjs_icon.png'
 import nodeIcon from '../assets/nodejs_icon.png'
@@ -6,10 +7,42 @@ import groovedBg from '../assets/grooves_bg.png'
 import '../styles/about.css'
 
 const About = () => {
+    const sectionRef = useRef(null)
+    const contentRef = useRef(null)
+    const imageRef = useRef(null)
+    const statsRef = useRef(null)
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in')
+                    }
+                })
+            },
+            {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            }
+        )
+
+        const elements = [contentRef.current, imageRef.current, statsRef.current]
+        elements.forEach((el) => {
+            if (el) observer.observe(el)
+        })
+
+        return () => {
+            elements.forEach((el) => {
+                if (el) observer.unobserve(el)
+            })
+        }
+    }, [])
+
     return (
-        <section className="about-section">
+        <section className="about-section" ref={sectionRef}>
             <div className="about-container">
-                <div className="about-content">
+                <div className="about-content" ref={contentRef}>
                     <h3 className="about-subtitle">HELLO</h3>
                     <h1 className="about-title">I'M MAHER</h1>
                     <p className="about-description">
@@ -19,7 +52,7 @@ const About = () => {
                         intuitive and visually stunning solutions.
                     </p>
                     
-                    <div className="about-stats">
+                    <div className="about-stats" ref={statsRef}>
                         <div className="stat-item">
                             <div className="stat-icon">
                                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -52,7 +85,7 @@ const About = () => {
                     </div>
                 </div>
                 
-                <div className="about-image">
+                <div className="about-image" ref={imageRef}>
                     {/* Blob background */}
                     <div className="blob-background" style={{backgroundImage: `url(${groovedBg})`}}></div>
                     
