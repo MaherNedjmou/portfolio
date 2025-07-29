@@ -12,6 +12,16 @@
     transition: all 0.3s ease-out;
 }
 
+.about-radius {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    background-color: #fff;
+    padding: 5rem 0;
+    border-radius: 250px 0 250px 0;
+}
+
 .about-container {
     max-width: 1200px;
     width: 100%;
@@ -60,7 +70,7 @@
 .about-title {
     font-size: 4.5rem;
     font-weight: 700;
-    color: #fff;
+    color: var(--dark-gray);
     text-transform: uppercase;
     letter-spacing: -0.1rem;
     line-height: 0.9;
@@ -69,10 +79,14 @@
     transform: translateX(-30px);
 }
 
+.about-title span {
+    color: var(--gray-yellow-green);
+}
+
 .about-description {
     font-size: 1.1rem;
     line-height: 1.7;
-    color: #ccc;
+    color: var(--black-bg);
     text-transform: none;
     font-weight: 400;
     margin-bottom: 50px;
@@ -135,7 +149,7 @@
 }
 
 .stat-icon svg {
-    color: #111117;
+    color: var(--light-azure);
     width: 16px;
     height: 16px;
 }
@@ -143,13 +157,13 @@
 .stat-number {
     font-size: 2.2rem;
     font-weight: 700;
-    color: #fff;
+    color: var(--dark-gray);
     margin-right: 10px;
 }
 
 .stat-label {
     font-size: 1rem;
-    color: #ccc;
+    color: var(--black-bg);
     font-weight: 500;
 }
 

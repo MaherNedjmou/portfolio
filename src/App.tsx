@@ -19,7 +19,7 @@ function App() {
       {/* {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
       {!isLoading && <Hero />}
       {!isLoading && <About />} */}
-      <MouseSpotlight />
+      {/* <MouseSpotlight /> */}
       <Hero />
       <About />
       <Projects />

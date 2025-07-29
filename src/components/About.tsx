@@ -3,7 +3,7 @@ import maherAbout from '../assets/maher_about.png'
 import reactIcon from '../assets/reactjs_icon.png'
 import nodeIcon from '../assets/nodejs_icon.png'
 import pythonIcon from '../assets/python_icon.png'
-import groovedBg from '../assets/grooves_bg.png'
+import groovedBg from '../assets/grooves.png'
 import '../styles/about.css'
 
 const About = () => {
@@ -41,10 +41,11 @@ const About = () => {
 
     return (
         <section className="about-section" ref={sectionRef}>
-            <div className="about-container">
-                <div className="about-content" ref={contentRef}>
+            <div className="about-radius">
+                <div className='about-container'>
+                    <div className="about-content" ref={contentRef}>
                     <h3 className="about-subtitle">HELLO</h3>
-                    <h1 className="about-title">I'M MAHER</h1>
+                    <h1 className="about-title">I'M <span>MAHER</span></h1>
                     <p className="about-description">
                         Passionate Web Developer & AI/ML Engineer dedicated to crafting 
                         exceptional digital experiences. With a keen eye for 
@@ -101,6 +102,7 @@ const About = () => {
                     <div className="floating-icon icon-3">
                         <img src={pythonIcon} alt="Python" />
                     </div>
+                </div>
                 </div>
             </div>
         </section>
