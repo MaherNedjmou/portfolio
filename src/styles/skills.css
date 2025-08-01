@@ -7,12 +7,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  position: relative;
-  font-family: "DM Sans", sans-serif;
-  overflow: hidden;
-  padding: 4rem 0;
 }
-
 
 .skills-content {
   background-color: #fff;
@@ -24,8 +19,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-top-right-radius: 250px;
-  border-bottom-left-radius: 250px;
+  border-radius: 0 200px 0 200px;
   padding: 2rem 0 2rem 0;
 }
 
@@ -92,6 +86,60 @@
   }
 }
 
+/* Skills Categories Container */
+.skills-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Individual Category */
+.skills-category {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.skills-category.skills-category-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Category Header */
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+
+.category-title {
+  color: var(--dark-gray);  
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin: 0;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.category-title::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gray-yellow-green), transparent);
+  border-radius: 1px;
+}
+
+/* Skills List (unchanged from original) */
 .skills-list {
   display: flex;
   flex-wrap: wrap;
@@ -101,7 +149,7 @@
   max-width: 1200px;
 }
 
-/* Enhanced Skill Cards */
+/* Enhanced Skill Cards (unchanged from original) */
 .skill-card {
   background: rgba(3, 77, 59, 0.500);
   border-radius: 20px;
@@ -250,7 +298,20 @@
   }
   
   .skills-content {
-    padding: 0 1rem;
+    padding: 1.5rem 1rem;
+    border-radius: 0 150px 0 150px;
+  }
+  
+  .skills-categories {
+    gap: 2.5rem;
+  }
+  
+  .category-header {
+    margin-bottom: 1.5rem;
+  }
+  
+  .category-title {
+    font-size: 1.5rem;
   }
   
   .skills-list {
@@ -272,6 +333,20 @@
 }
 
 @media (max-width: 480px) {
+  .skills-categories {
+    gap: 2rem;
+  }
+  
+  .category-header {
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+  
+  .category-title {
+    font-size: 1.3rem;
+  }
+  
   .skills-list {
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
