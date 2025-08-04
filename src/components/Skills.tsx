@@ -21,7 +21,6 @@ const skills_database = [
   { name: "MongoDB", class: "devicon-mongodb-plain colored" },
   { name: "PostgreSQL", class: "devicon-postgresql-plain colored" },
   { name: "MySQL", class: "devicon-mysql-plain colored" },
-  { name: "Firebase", class: "devicon-firebase-plain colored" },
 ];
 
 const skills_ml = [
