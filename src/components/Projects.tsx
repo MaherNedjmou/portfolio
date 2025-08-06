@@ -1,19 +1,32 @@
+import { useState } from 'react';
+import { EyeIcon } from 'lucide-react';
 import '../styles/projects.css';
+import maher_hero from '../assets/maher_hero.jpg';
 
 const Projects = () => {
+  const [hoveredProject, setHoveredProject] = useState<number | null>(null);
+
+  const handleMouseEnter = (projectId: number) => {
+    setHoveredProject(projectId);
+  };
+
+  const handleMouseLeave = () => {
+    setHoveredProject(null);
+  };
+
   const projects = [
     {
       id: 1,
       title: "Dating Mobile App Design",
       description: "A modern and intuitive dating app interface designed to connect people through meaningful interactions. Features include profile browsing, matching system, and real-time messaging.",
-      image: "/api/placeholder/600/400",
+      image: maher_hero,
       tags: ["UI/UX", "Mobile", "Dating"]
     },
     {
       id: 2,
       title: "E-Commerce Mobile App Design",
       description: "Complete e-commerce solution with seamless shopping experience. Includes product catalog, shopping cart, secure payment integration, and order tracking functionality.",
-      image: "/api/placeholder/600/400",
+      image: maher_hero,
       tags: ["E-commerce", "Mobile", "Shopping"]
     },
     {
@@ -55,7 +68,18 @@ const Projects = () => {
               {/* Project Image */}
               <div className="project-image-container">
                 <div className="project-image-wrapper">
-                  <div className="project-image-inner">
+                  <div className="project-image-inner"
+                    onMouseEnter={() => handleMouseEnter(project.id)}
+                    onMouseLeave={handleMouseLeave}
+                  >
+                    {hoveredProject === project.id && (
+                      <div className="project-hover">
+                        <button className="btn-primary">
+                          <EyeIcon /> View
+                        </button>
+                      </div>
+                    )}
+
                     <img
                       src={project.image}
                       alt={project.title}
@@ -83,12 +107,6 @@ const Projects = () => {
                       {tag}
                     </span>
                   ))}
-                </div>
-
-                {/* Action Buttons */}
-                <div className="project-buttons">
-                  <button className="btn-primary">View Project</button>
-                  <button className="btn-secondary">Live Demo</button>
                 </div>
               </div>
             </div>

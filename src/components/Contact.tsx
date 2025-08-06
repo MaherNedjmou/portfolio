@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Mail, Instagram, Linkedin, Send, User, MessageCircle } from 'lucide-react';
+import { Mail, Locate, Linkedin, Send, User, MessageCircle } from 'lucide-react';
 import contact_img from '../assets/contact_pfp.png';
 import '../styles/contact.css';
 
@@ -49,36 +49,29 @@ const Contact = () => {
   };
 
   const contactMethods = [
+        {
+      icon: Linkedin,
+      label: 'LINKEDIN',
+      value: 'Maher Nedjmou',
+      href: 'https://linkedin.com',
+      color: 'linkedin-color'
+    },
     {
       icon: Mail,
       label: 'EMAIL',
-      value: 'hello@example.com',
+      value: 'mahernedjmou@gmail.com',
       href: 'mailto:hello@example.com',
       color: 'mail-color'
-    }, 
+    },
     {
-      icon: Linkedin,
-      label: 'LINKEDIN',
-      value: 'Username',
-      href: 'https://linkedin.com',
-      color: 'linkedin-color'
+      icon: Locate,
+      label: 'LOCATION',
+      value: 'Constantine, Algeria',
+      href: 'https://maps.google.com',
+      color: 'location-color'
     }
   ];
 
-  const socialLinks = [
-    {
-      icon: Instagram,
-      href: 'https://instagram.com',
-      label: 'Instagram',
-      color: 'hover:text-pink-400'
-    },
-    {
-      icon: Linkedin,
-      href: 'https://linkedin.com',
-      label: 'LinkedIn',
-      color: 'hover:text-blue-500'
-    }
-  ];
 
   return (
     <div className="contact-container">
@@ -135,24 +128,6 @@ const Contact = () => {
               ))}
             </div>
 
-            {/* Social Links */}
-            <div className="social-section">
-              <h3 className="social-title">Follow Me</h3>
-              <div className="social-links">
-                {socialLinks.map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`social-link ${social.color}`}
-                    aria-label={social.label}
-                  >
-                    <social.icon size={24} />
-                  </a>
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* Right Column - Contact Form */}
