@@ -25,7 +25,6 @@
   overflow: hidden;
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
   transform: scale(0.9) translateY(20px);
-  animation: modalSlideIn 0.3s ease-out 0.1s forwards;
 }
 
 /* Close Button */
@@ -77,7 +76,6 @@
   transition: all 0.2s ease;
   backdrop-filter: blur(10px);
   opacity: 0;
-  animation: slideInNav 0.3s ease-out 0.4s forwards;
 }
 
 .modal-nav-btn:hover {
@@ -107,78 +105,6 @@
   backdrop-filter: blur(10px);
   opacity: 0;
   animation: fadeInUp 0.3s ease-out 0.5s forwards;
-}
-
-/* Modal Content */
-.modal-content {
-  padding: 1.5rem;
-  color: white;
-}
-
-.modal-project-label {
-  color: var(--gray-yellow-green);
-  font-weight: 600;
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  display: block;
-  margin-bottom: 0.5rem;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: slideInContent 0.4s ease-out 0.3s forwards;
-}
-
-.modal-project-title {
-  font-size: 1.875rem;
-  font-weight: bold;
-  margin-bottom: 1rem;
-  line-height: 1.2;
-  color: white;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: slideInContent 0.4s ease-out 0.4s forwards;
-}
-
-.modal-project-description {
-  color: var(--light-azure);
-  font-size: 1rem;
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: slideInContent 0.4s ease-out 0.5s forwards;
-}
-
-/* Tags */
-.modal-project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.modal-tag {
-  padding: 0.5rem 0.75rem;
-  background-color: var(--dark-gray);
-  color: var(--light-azure);
-  border-radius: 1.5rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  border: 1px solid var(--gray-yellow-green);
-  transition: all 0.2s ease;
-  opacity: 0;
-  transform: translateY(10px) scale(0.9);
-  animation: slideInTag 0.3s ease-out forwards;
-}
-
-.modal-tag:nth-child(1) { animation-delay: 0.6s; }
-.modal-tag:nth-child(2) { animation-delay: 0.7s; }
-.modal-tag:nth-child(3) { animation-delay: 0.8s; }
-.modal-tag:nth-child(4) { animation-delay: 0.9s; }
-
-.modal-tag:hover {
-  border-color: rgba(100, 255, 218, 0.6);
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 4px 12px rgba(100, 255, 218, 0.2);
 }
 
 /* Dots Navigation */
@@ -225,28 +151,6 @@
   }
 }
 
-@keyframes modalSlideIn {
-  from {
-    transform: scale(0.9) translateY(20px);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1) translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes slideInNav {
-  from {
-    opacity: 0;
-    transform: translateY(-50%) translateX(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(-50%) translateX(0);
-  }
-}
-
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -255,28 +159,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes slideInContent {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideInTag {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
   }
 }
 
@@ -289,18 +171,6 @@
 
   .modal-image {
     height: 16rem;
-  }
-
-  .modal-content {
-    padding: 1rem;
-  }
-
-  .modal-project-title {
-    font-size: 1.5rem;
-  }
-
-  .modal-project-description {
-    font-size: 0.9rem;
   }
 
   .modal-nav-btn {
@@ -320,10 +190,6 @@
 
   .modal-image {
     height: 12rem;
-  }
-
-  .modal-project-title {
-    font-size: 1.25rem;
   }
 
   .modal-nav-prev {
@@ -367,9 +233,8 @@
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-/* Hover effects for better UX */
 .modal-container:hover .modal-nav-btn {
-  opacity: 1;
+  opacity: 1; 
 }
 
 .modal-nav-btn {

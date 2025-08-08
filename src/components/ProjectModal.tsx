@@ -5,10 +5,7 @@ import '../styles/projectModal.css';
 interface Project {
   id: number;
   title: string;
-  description: string;
-  image: string;
   images: string[];
-  tags: string[];
 }
 
 interface ProjectModalProps {
@@ -139,17 +136,6 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose })
               {currentImageIndex + 1} / {project.images.length}
             </div>
           )}
-        </div>
-
-        {/* Project Info */}
-        <div className="modal-content">
-          <span className="modal-project-label">
-            PROJECT {String(project.id).padStart(2, '0')}
-          </span>
-          
-          <h3 className="modal-project-title">
-            {project.title}
-          </h3>
         </div>
 
         {/* Image Dots Navigation */}
