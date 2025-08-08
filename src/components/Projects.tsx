@@ -2,11 +2,24 @@ import { useState, useRef, useEffect } from 'react';
 import { EyeIcon } from 'lucide-react';
 import '../styles/projects.css';
 import maher_hero from '../assets/maher_hero.jpg';
+import maher_logo from '../assets/logo.png';
+import ProjectModal from './ProjectModal';
+
+// Define the Project interface
+interface Project {
+  id: number;
+  title: string;
+  description: string;
+  image: string;
+  images: string[];
+  tags: string[];
+}
 
 const Projects = () => {
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
   const [visibleProjects, setVisibleProjects] = useState<Set<number>>(new Set());
   const [headerVisible, setHeaderVisible] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const projectRefs = useRef<(HTMLDivElement | null)[]>([]);
   const headerRef = useRef<HTMLDivElement>(null);
 
@@ -18,12 +31,27 @@ const Projects = () => {
     setHoveredProject(null);
   };
 
-  const projects = [
+  const handleClick = (projectId: number) => {
+    const project = projects.find(p => p.id === projectId);
+    setSelectedProject(project || null);
+  };
+
+  const closeModal = () => {
+    setSelectedProject(null);
+  };
+
+  const projects: Project[] = [
     {
       id: 1,
       title: "Dating Mobile App Design",
       description: "A modern and intuitive dating app interface designed to connect people through meaningful interactions. Features include profile browsing, matching system, and real-time messaging.",
       image: maher_hero,
+      images: [
+        maher_hero,
+        maher_logo,
+        maher_hero,
+        maher_logo,
+      ],
       tags: ["UI/UX", "Mobile", "Dating"]
     },
     {
@@ -31,6 +59,12 @@ const Projects = () => {
       title: "E-Commerce Mobile App Design",
       description: "Complete e-commerce solution with seamless shopping experience. Includes product catalog, shopping cart, secure payment integration, and order tracking functionality.",
       image: maher_hero,
+      images: [
+        maher_hero,
+        maher_hero,
+        maher_hero,
+        maher_hero
+      ],
       tags: ["E-commerce", "Mobile", "Shopping"]
     },
     {
@@ -38,6 +72,12 @@ const Projects = () => {
       title: "Fitness Mobile App Design",
       description: "Comprehensive fitness tracking application with workout plans, progress monitoring, and social features. Designed to motivate users in their fitness journey.",
       image: "/api/placeholder/600/400",
+      images: [
+        "/api/placeholder/600/400",
+        "/api/placeholder/600/400",
+        "/api/placeholder/600/400",
+        "/api/placeholder/600/400"
+      ],
       tags: ["Fitness", "Health", "Mobile"]
     },
     {
@@ -45,6 +85,12 @@ const Projects = () => {
       title: "Branding & Mobile App Design",
       description: "Complete brand identity and mobile app design package. From logo creation to full app interface, ensuring consistent brand experience across all touchpoints.",
       image: "/api/placeholder/600/400",
+      images: [
+        "/api/placeholder/600/400",
+        "/api/placeholder/600/400",
+        "/api/placeholder/600/400",
+        "/api/placeholder/600/400"
+      ],
       tags: ["Branding", "Mobile", "Identity"]
     },
   ];
@@ -94,88 +140,98 @@ const Projects = () => {
   }, []);
 
   return (
-    <section className="projects-section">
-      <div className="container">
-        {/* Section Header */}
-        <div 
-          ref={headerRef}
-          className={`section-header ${headerVisible ? 'header-animate' : ''}`}
-        >
-          <h2 className="section-title">
-            My <span className="highlight">Projects</span>
-          </h2>
-          <p className="section-description">
-            Explore my latest work showcasing innovative designs and user-centered solutions
-          </p>
-        </div>
+    <>
+      <section className="projects-section">
+        <div className="container">
+          {/* Section Header */}
+          <div 
+            ref={headerRef}
+            className={`section-header ${headerVisible ? 'header-animate' : ''}`}
+          >
+            <h2 className="section-title">
+              My <span className="highlight">Projects</span>
+            </h2>
+            <p className="section-description">
+              Explore my latest work showcasing innovative designs and user-centered solutions
+            </p>
+          </div>
 
-        {/* Projects Container */}
-        <div className="projects-container">
-          {projects.map((project, index) => (
-            <div
-              key={project.id}
-              ref={(el) => {
-                projectRefs.current[index] = el;
-              }}
-              data-project-index={index}
-              className={`project ${index % 2 === 1 ? 'project-reverse' : ''} ${
-                visibleProjects.has(project.id) ? 'project-animate' : ''
-              }`}
-            >
-              {/* Project Image */}
-              <div className="project-image-container">
-                <div className="project-image-wrapper">
-                  <div className="project-image-inner"
-                    onMouseEnter={() => handleMouseEnter(project.id)}
-                    onMouseLeave={handleMouseLeave}
-                  >
-                    {hoveredProject === project.id && (
-                      <div className="project-hover">
-                        <button className="btn-primary">
-                          <EyeIcon /> View
-                        </button>
-                      </div>
-                    )}
+          {/* Projects Container */}
+          <div className="projects-container">
+            {projects.map((project, index) => (
+              <div
+                key={project.id}
+                ref={(el) => {
+                  projectRefs.current[index] = el;
+                }}
+                data-project-index={index}
+                className={`project ${index % 2 === 1 ? 'project-reverse' : ''} ${
+                  visibleProjects.has(project.id) ? 'project-animate' : ''
+                }`}
+              >
+                {/* Project Image */}
+                <div className="project-image-container">
+                  <div className="project-image-wrapper">
+                    <div className="project-image-inner"
+                      onMouseEnter={() => handleMouseEnter(project.id)}
+                      onMouseLeave={handleMouseLeave}
+                      onClick={() => handleClick(project.id)}
+                    >
+                      {hoveredProject === project.id && (
+                        <div className="project-hover">
+                          <button className="btn-primary">
+                            <EyeIcon /> View
+                          </button>
+                        </div>
+                      )}
 
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="project-image"
-                    />
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="project-image"
+                      />
+                    </div>
+                  </div>
+                  <div className="project-number">
+                    {String(project.id).padStart(2, '0')}
                   </div>
                 </div>
-                <div className="project-number">
-                  {String(project.id).padStart(2, '0')}
+
+                {/* Project Content */}
+                <div className="project-content">
+                  <span className="project-label">
+                    PROJECT {String(project.id).padStart(2, '0')}
+                  </span>
+                  <h3 className="project-title">{project.title}</h3>
+                  <p className="project-description">{project.description}</p>
+
+                  {/* Tags */}
+                  <div className="project-tags">
+                    {project.tags.map((tag, tagIndex) => (
+                      <span key={tagIndex} className="tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
+            ))}
+          </div>
 
-              {/* Project Content */}
-              <div className="project-content">
-                <span className="project-label">
-                  PROJECT {String(project.id).padStart(2, '0')}
-                </span>
-                <h3 className="project-title">{project.title}</h3>
-                <p className="project-description">{project.description}</p>
-
-                {/* Tags */}
-                <div className="project-tags">
-                  {project.tags.map((tag, tagIndex) => (
-                    <span key={tagIndex} className="tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
+          {/* View All Projects Button */}
+          <div className="view-all-container">
+            <button className="btn-outline">View All Projects</button>
+          </div>
         </div>
+      </section>
 
-        {/* View All Projects Button */}
-        <div className="view-all-container">
-          <button className="btn-outline">View All Projects</button>
-        </div>
-      </div>
-    </section>
+      {/* Project Modal */}
+      <ProjectModal 
+        project={selectedProject}
+        isOpen={selectedProject !== null}
+        onClose={closeModal}
+      />
+    </>
   );
 };
 
