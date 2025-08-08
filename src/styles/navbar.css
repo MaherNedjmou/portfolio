@@ -26,6 +26,8 @@
 
 .navbar-toggle:hover {
   background-color: rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--gray-yellow-green);
+  scale: 1.1;
 }
 
 /* Menu Overlay */
@@ -43,186 +45,6 @@
   pointer-events: auto;
 }
 
-.menu-backdrop {
-  position: absolute;
-  inset: 0;
-  background: 
-    radial-gradient(circle at center, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.9) 100%),
-    linear-gradient(135deg, rgba(20, 25, 35, 0.8) 0%, rgba(15, 20, 30, 0.9) 100%);
-  backdrop-filter: blur(8px);
-}
-
-/* Left side dynamic content (desktop only) */
-.menu-dynamic-content {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  width: calc(100% - 24rem);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
-}
-
-.menu-dynamic-text {
-  position: absolute;
-  color: white;
-  padding: 0 3rem;
-  opacity: 0;
-  transform: translateX(-30px);
-  transition: all 0.5s ease-out;
-  pointer-events: none;
-  width: 100%;
-  text-align: center;
-}
-
-.menu-dynamic-text.show {
-  opacity: 1;
-  transform: translateX(0);
-  pointer-events: auto;
-}
-
-.menu-dynamic-title {
-  font-size: 3rem;
-  font-weight: bold;
-  margin-bottom: 1.5rem;
-  letter-spacing: 0.05em;
-}
-
-.menu-dynamic-description {
-  font-size: 1.25rem;
-  color: rgb(209, 213, 219);
-  line-height: 1.6;
-}
-
-/* Default Panel - GTA IV Inspired */
-.menu-default-panel {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, 
-    rgba(20, 25, 35, 0.95) 0%,
-    rgba(35, 45, 60, 0.9) 25%,
-    rgba(45, 55, 70, 0.85) 50%,
-    rgba(30, 40, 55, 0.9) 75%,
-    rgba(15, 20, 30, 0.95) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  opacity: 1;
-  transform: scale(1);
-  transition: all 0.5s ease-out;
-  animation: subtleGlow 8s ease-in-out infinite;
-}
-
-.menu-default-panel.hide {
-  opacity: 0;
-  transform: scale(0.95);
-}
-
-.menu-default-panel::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(circle at 30% 20%, rgba(101, 110, 69, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 70% 80%, rgba(75, 85, 99, 0.1) 0%, transparent 50%),
-    linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
-  pointer-events: none;
-}
-
-.menu-default-content {
-  text-align: center;
-  position: relative;
-  z-index: 2;
-  padding: 2rem;
-}
-
-.menu-default-logo {
-  max-width: 280px;
-  max-height: 280px;
-  width: auto;
-  height: auto;
-  opacity: 0.9;
-  filter: 
-    drop-shadow(0 0 30px rgba(255, 255, 255, 0.1))
-    drop-shadow(0 0 60px rgba(101, 110, 69, 0.15))
-    brightness(1.1)
-    contrast(1.05);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: scale(1);
-}
-
-.menu-default-logo:hover {
-  opacity: 1;
-  filter: 
-    drop-shadow(0 0 40px rgba(255, 255, 255, 0.2))
-    drop-shadow(0 0 80px rgba(101, 110, 69, 0.25))
-    brightness(1.15)
-    contrast(1.1);
-  transform: scale(1.08);
-}
-
-.menu-default-logo-placeholder {
-  width: 180px;
-  height: 180px;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 2rem;
-  font-weight: 300;
-  letter-spacing: 0.15em;
-  background: 
-    radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%),
-    rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(20px);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
-}
-
-.menu-default-logo-placeholder::before {
-  content: '';
-  position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  background: linear-gradient(45deg, 
-    rgba(101, 110, 69, 0.3) 0%,
-    rgba(255, 255, 255, 0.1) 25%,
-    rgba(75, 85, 99, 0.2) 50%,
-    rgba(255, 255, 255, 0.1) 75%,
-    rgba(101, 110, 69, 0.3) 100%);
-  border-radius: 50%;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  z-index: -1;
-}
-
-.menu-default-logo-placeholder:hover {
-  border-color: rgba(255, 255, 255, 0.4);
-  color: rgba(255, 255, 255, 0.9);
-  transform: scale(1.08);
-  background: 
-    radial-gradient(circle at center, rgba(255, 255, 255, 0.08) 0%, transparent 70%),
-    rgba(0, 0, 0, 0.4);
-}
-
-.menu-default-logo-placeholder:hover::before {
-  opacity: 1;
-}
-
-/* Menu Panel */
 .menu-panel {
   position: absolute;
   right: 0;
@@ -249,11 +71,11 @@
 }
 
 .menu-close:hover {
-  color: rgb(209, 213, 219);
+  color: rgb(209, 219, 214);
 }
 
 .menu-content {
-  padding: 2rem;
+  padding: 2rem 8rem 0 2rem;
 }
 
 .menu-items {
@@ -272,29 +94,9 @@
 }
 
 .menu-item:hover {
-  color: rgb(209, 213, 219);
+  color: rgba(153, 173, 164, 0.993);
 }
 
-/* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes subtleGlow {
-  0%, 100% {
-    box-shadow: inset 0 0 50px rgba(101, 110, 69, 0.1);
-  }
-  50% {
-    box-shadow: inset 0 0 80px rgba(101, 110, 69, 0.15);
-  }
-}
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
@@ -306,10 +108,6 @@
     font-size: 1.25rem;
   }
 
-  /* Hide dynamic content on mobile */
-  .menu-dynamic-content {
-    display: none;
-  }
 
   /* Full width menu panel on mobile */
   .menu-panel {
@@ -330,21 +128,6 @@
     font-size: 1.5rem;
     padding: 0.75rem 0;
   }
-
-  .menu-default-logo {
-    max-width: 200px;
-    max-height: 200px;
-  }
-
-  .menu-default-logo-placeholder {
-    width: 140px;
-    height: 140px;
-    font-size: 1.5rem;
-  }
-
-  .menu-default-content {
-    padding: 1.5rem;
-  }
 }
 
 @media (max-width: 480px) {
@@ -358,28 +141,5 @@
 
   .menu-item {
     font-size: 1.25rem;
-  }
-
-  .menu-dynamic-title {
-    font-size: 2rem;
-  }
-
-  .menu-dynamic-description {
-    font-size: 1rem;
-  }
-
-  .menu-default-logo {
-    max-width: 160px;
-    max-height: 160px;
-  }
-
-  .menu-default-logo-placeholder {
-    width: 120px;
-    height: 120px;
-    font-size: 1.25rem;
-  }
-
-  .menu-default-content {
-    padding: 1rem;
   }
 }

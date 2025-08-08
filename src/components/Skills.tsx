@@ -38,8 +38,6 @@ const skills_tools = [
   { name: "Canva", class: "devicon-canva-plain colored" },
 ];
 
-
-
 const skillCategories = [
   { title: "Frontend", skills: skills_frontend},
   { title: "Backend", skills: skills_backend},
@@ -50,23 +48,66 @@ const skillCategories = [
 
 const Skills = () => {
   const sectionRef = useRef(null);
+  const categoryRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [isVisible, setIsVisible] = useState(false);
+  const [animatedCards, setAnimatedCards] = useState<Set<string>>(new Set());
   const [hoveredSkill] = useState<string | null>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
+    const sectionObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
         }
       },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      }
+    );
+
+    // Observer for individual categories
+    const categoryObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const categoryIndex = parseInt(entry.target.getAttribute('data-category-index') || '0');
+            const category = skillCategories[categoryIndex];
+            
+            // Animate cards in this category sequentially
+            category.skills.forEach((skill, skillIndex) => {
+              const cardKey = `${category.title}-${skill.name}`;
+              const delay = skillIndex * 100; // 100ms delay between cards in the same category
+              
+              setTimeout(() => {
+                setAnimatedCards(prev => new Set([...prev, cardKey]));
+              }, delay);
+            });
+          }
+        });
+      },
+      {
+        threshold: 0.4, // Trigger when 40% of category is visible
+        rootMargin: "0px 0px -100px 0px"
+      }
     );
     
+    // Observe the main section
     if (sectionRef.current) {
-      observer.observe(sectionRef.current);
+      sectionObserver.observe(sectionRef.current);
     }
+
+    // Observe each category
+    categoryRefs.current.forEach((ref) => {
+      if (ref) {
+        categoryObserver.observe(ref);
+      }
+    });
     
-    return () => observer.disconnect();
+    return () => {
+      sectionObserver.disconnect();
+      categoryObserver.disconnect();
+    };
   }, []);
 
   return (
@@ -84,7 +125,9 @@ const Skills = () => {
         <div className="skills-categories">
           {skillCategories.map((category, categoryIndex) => (
             <div 
-              key={category.title} 
+              key={category.title}
+              ref={(el) => {categoryRefs.current[categoryIndex] = el}}
+              data-category-index={categoryIndex}
               className={`skills-category${isVisible ? " skills-category-animate" : ""}`}
               style={{ 
                 animationDelay: `${categoryIndex * 0.2}s`
@@ -95,33 +138,34 @@ const Skills = () => {
               </div>
               
               <div className="skills-list">
-                {category.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className={`skill-card${isVisible ? " skill-card-animate" : ""}${
-                      hoveredSkill === skill.name ? " skill-card-hovered" : ""
-                    }`}
-                    style={{ 
-                      transitionDelay: `${0.08}s`,
-                      animationDelay: `${0.08}s`
-                    }}
-                  >
-                    <div className="skill-card-inner">
-                      <div className="skill-icon-wrapper">
-                        <span className="skill-icon">
-                          <i 
-                            className={skill.class} 
-                            style={{ fontSize: "2.4rem" }} 
-                            title={skill.name}
-                          />
-                        </span>
-                        <div className="skill-glow"></div>
+                {category.skills.map((skill) => {
+                  const cardKey = `${category.title}-${skill.name}`;
+                  const isCardAnimated = animatedCards.has(cardKey);
+                  
+                  return (
+                    <div
+                      key={skill.name}
+                      className={`skill-card${isCardAnimated ? " skill-card-animate" : ""}${
+                        hoveredSkill === skill.name ? " skill-card-hovered" : ""
+                      }`}
+                    >
+                      <div className="skill-card-inner">
+                        <div className="skill-icon-wrapper">
+                          <span className="skill-icon">
+                            <i 
+                              className={skill.class} 
+                              style={{ fontSize: "2.4rem" }} 
+                              title={skill.name}
+                            />
+                          </span>
+                          <div className="skill-glow"></div>
+                        </div>
+                        
+                        <span className="skill-name">{skill.name}</span>
                       </div>
-                      
-                      <span className="skill-name">{skill.name}</span>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           ))}

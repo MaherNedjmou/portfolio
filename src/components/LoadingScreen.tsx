@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import gsap from 'gsap'
 import logo from '../assets/logo.png'
 import '../styles/loading.css'
@@ -8,8 +8,17 @@ interface LoadingScreenProps {
 }
 
 const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
+  const [loadingText, setLoadingText] = useState('Loading Portfolio...')
+
   useEffect(() => {
     const timeline = gsap.timeline()
+    
+    // Loading text sequence
+    const textSequence = [
+      'Loading Portfolio...',
+      'Almost Ready...',
+      'Welcome!'
+    ]
     
     // Animate logo appearance
     timeline
@@ -24,14 +33,21 @@ const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
       .to('.loading-progress', { 
         width: '100%', 
         duration: 2, 
-        ease: 'power2.inOut' 
+        ease: 'power2.inOut',
+        onUpdate: function() {
+          const progress = this.progress()
+          
+          // Change text based on progress
+          if (progress < 0.3) setLoadingText(textSequence[0])
+          else if (progress < 0.6) setLoadingText(textSequence[1])
+          else setLoadingText(textSequence[2])
+        }
       }, '-=0.3')
       .to('.loading-screen', { 
         opacity: 0, 
         duration: 1, 
         ease: 'power2.inOut',
         onComplete: () => {
-          // Add a small delay before calling onComplete for smoother transition
           setTimeout(onComplete, 200)
         }
       }, '+=0.3')
@@ -47,7 +63,7 @@ const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
         <div className="loading-bar">
           <div className="loading-progress"></div>
         </div>
-        <p className="loading-text">Loading Portfolio...</p>
+        <p className="loading-text">{loadingText}</p>
       </div>
     </div>
   )

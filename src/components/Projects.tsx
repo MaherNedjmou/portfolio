@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { EyeIcon } from 'lucide-react';
 import '../styles/projects.css';
 import maher_hero from '../assets/maher_hero.jpg';
 
 const Projects = () => {
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
+  const [visibleProjects, setVisibleProjects] = useState<Set<number>>(new Set());
+  const [headerVisible, setHeaderVisible] = useState(false);
+  const projectRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const headerRef = useRef<HTMLDivElement>(null);
 
   const handleMouseEnter = (projectId: number) => {
     setHoveredProject(projectId);
@@ -42,14 +46,61 @@ const Projects = () => {
       description: "Complete brand identity and mobile app design package. From logo creation to full app interface, ensuring consistent brand experience across all touchpoints.",
       image: "/api/placeholder/600/400",
       tags: ["Branding", "Mobile", "Identity"]
-    }
+    },
   ];
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const target = entry.target as HTMLElement;
+            
+            // Check if it's the header
+            if (target.classList.contains('section-header')) {
+              setHeaderVisible(true);
+              return;
+            }
+
+            // Check if it's a project
+            const projectIndex = parseInt(target.getAttribute('data-project-index') || '0');
+            const projectId = projects[projectIndex]?.id;
+            
+            if (projectId) {
+              setVisibleProjects(prev => new Set([...prev, projectId]));
+            }
+          }
+        });
+      },
+      {
+        threshold: 0.3,
+        rootMargin: '0px 0px -100px 0px'
+      }
+    );
+
+    // Observe header
+    if (headerRef.current) {
+      observer.observe(headerRef.current);
+    }
+
+    // Observe each project
+    projectRefs.current.forEach((ref) => {
+      if (ref) {
+        observer.observe(ref);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section className="projects-section">
       <div className="container">
         {/* Section Header */}
-        <div className="section-header">
+        <div 
+          ref={headerRef}
+          className={`section-header ${headerVisible ? 'header-animate' : ''}`}
+        >
           <h2 className="section-title">
             My <span className="highlight">Projects</span>
           </h2>
@@ -63,7 +114,13 @@ const Projects = () => {
           {projects.map((project, index) => (
             <div
               key={project.id}
-              className={`project ${index % 2 === 1 ? 'project-reverse' : ''}`}
+              ref={(el) => {
+                projectRefs.current[index] = el;
+              }}
+              data-project-index={index}
+              className={`project ${index % 2 === 1 ? 'project-reverse' : ''} ${
+                visibleProjects.has(project.id) ? 'project-animate' : ''
+              }`}
             >
               {/* Project Image */}
               <div className="project-image-container">

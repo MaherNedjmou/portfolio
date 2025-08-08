@@ -1,68 +1,77 @@
 .loading-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: #111117;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
 }
 
 .loading-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-}
-
-.loading-logo {
-    width: 150px;
-    height: auto;
-    filter: drop-shadow(0 8px 32px rgba(255, 255, 255, 0.1));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
 }
 
 .loading-logo img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
 }
 
 .loading-bar {
-    width: 200px;
-    height: 3px;
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 50px;
-    overflow: hidden;
+  width: 300px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
 }
 
 .loading-progress {
-    height: 100%;
-    background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.8) 100%);
-    border-radius: 50px;
-    width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #6ccf95 0%, #cfe993 100%);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.1s ease-out;
 }
 
 .loading-text {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1rem;
+  color: #ffffff;
+  font-size: 1rem;
+  margin: 0;
+  text-align: center;
+  font-weight: 300;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+  min-height: 1.2em; 
 }
 
 @media (max-width: 768px) {
-    .loading-logo {
-        width: 120px;
-    }
-    
-    .loading-bar {
-        width: 150px;
-    }
-    
-    .loading-text {
-        font-size: 0.8rem;
-    }
+  .loading-bar {
+    width: 250px;
+  }
+  
+  .loading-logo img {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .loading-text {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .loading-bar {
+    width: 200px;
+  }
+  
+  .loading-container {
+    gap: 1.5rem;
+  }
 }

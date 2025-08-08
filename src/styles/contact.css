@@ -79,6 +79,29 @@
   align-items: start;
 }
 
+/* Animation Classes - ADDED */
+.slide-out-left {
+  opacity: 0;
+  transform: translateX(-4rem);
+}
+
+.animate-slide-in-left {
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 1s ease-out;
+}
+
+.slide-out-right {
+  opacity: 0;
+  transform: translateX(4rem);
+}
+
+.animate-slide-in-right {
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 1s ease-out 200ms;
+}
+
 /* Contact Info Section */
 .contact-info-section {
   display: flex;

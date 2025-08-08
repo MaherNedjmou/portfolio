@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Mail, Locate, Linkedin, Send, User, MessageCircle } from 'lucide-react';
 import contact_img from '../assets/contact_pfp.png';
 import '../styles/contact.css';
@@ -18,7 +18,30 @@ const Contact = () => {
   
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [isInView, setIsInView] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Intersection Observer for animation trigger
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsInView(true);
+        }
+      },
+      {
+        threshold: 0.3, 
+        rootMargin: '50px 0px -50px 0px'
+      }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -49,7 +72,7 @@ const Contact = () => {
   };
 
   const contactMethods = [
-        {
+    {
       icon: Linkedin,
       label: 'LINKEDIN',
       value: 'Maher Nedjmou',
@@ -72,9 +95,8 @@ const Contact = () => {
     }
   ];
 
-
   return (
-    <div className="contact-container">
+    <div className="contact-container" ref={containerRef}>
       {/* Animated Background Elements */}
       <div className="background-elements">
         <div className="bg-element bg-element-1"></div>
@@ -94,12 +116,12 @@ const Contact = () => {
 
         <div className="content-grid">
           {/* Left Column - Contact Info */}
-          <div className="contact-info-section">
+          <div className={`contact-info-section ${isInView ? 'animate-slide-in-left' : 'slide-out-left'}`}>
             {/* Profile Section */}
             <div className="profile-section">
               <div className="profile-picture-container">
                 <div className="profile-picture">
-                    <img className ="profile-picture-inner" src={contact_img} alt="Profile Picture" />
+                    <img className="profile-picture-inner" src={contact_img} alt="Profile Picture" />
                 </div>
                 <div className="online-status"></div>
               </div>
@@ -131,7 +153,7 @@ const Contact = () => {
           </div>
 
           {/* Right Column - Contact Form */}
-          <div className="form-section">
+          <div className={`form-section ${isInView ? 'animate-slide-in-right' : 'slide-out-right'}`}>
             <div className="form-header">
               <h2 className="form-title">Send a Message</h2>
             </div>
