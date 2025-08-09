@@ -73,9 +73,9 @@
   padding: 0.75rem;
   border-radius: 50%;
   cursor: pointer;
-  transition: all 0.2s ease;
   backdrop-filter: blur(10px);
-  opacity: 0;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 
 .modal-nav-btn:hover {
@@ -214,30 +214,4 @@
 .modal-image.loading {
   opacity: 0.7;
   filter: blur(1px);
-}
-
-/* Focus States for Accessibility */
-.modal-close-btn:focus,
-.modal-nav-btn:focus,
-.modal-dot:focus {
-  outline: 2px solid rgba(100, 255, 218, 0.6);
-  outline-offset: 2px;
-}
-
-/* Smooth image transitions */
-.modal-image-container {
-  overflow: hidden;
-}
-
-.modal-image {
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.modal-container:hover .modal-nav-btn {
-  opacity: 1; 
-}
-
-.modal-nav-btn {
-  opacity: 0.7;
-  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
