@@ -9,6 +9,7 @@ const skills_frontend = [
   { name: "React", class: "devicon-react-original colored" },
   { name: "Next.js", class: "devicon-nextjs-line colored" },
   { name: "Tailwind CSS", class: "devicon-tailwindcss-plain colored" },
+  { name: "Material UI", class: "devicon-materialui-plain colored" },
 ];
 
 const skills_backend = [
@@ -77,7 +78,7 @@ const Skills = () => {
             // Animate cards in this category sequentially
             category.skills.forEach((skill, skillIndex) => {
               const cardKey = `${category.title}-${skill.name}`;
-              const delay = skillIndex * 100; // 100ms delay between cards in the same category
+              const delay = skillIndex * 100;
               
               setTimeout(() => {
                 setAnimatedCards(prev => new Set([...prev, cardKey]));
@@ -87,7 +88,7 @@ const Skills = () => {
         });
       },
       {
-        threshold: 0.4, // Trigger when 40% of category is visible
+        threshold: 0.4,
         rootMargin: "0px 0px -100px 0px"
       }
     );
@@ -113,7 +114,7 @@ const Skills = () => {
   return (
     <section className="skills-section" ref={sectionRef}>
       <div className="skills-content">
-        <h2 className={`skills-title${isVisible ? " skills-title-animate" : ""}`}>
+        <h2 className={`${isVisible ? " skills-title" : ""}`}>
           My <span className="highlight">Skills</span>
         </h2>
         
