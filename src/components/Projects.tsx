@@ -13,6 +13,10 @@ interface Project {
   image: string;
   images: string[];
   tags: string[];
+  technologies: {
+    name: string;
+    icon: string;
+  }[];
 }
 
 const Projects = () => {
@@ -52,7 +56,13 @@ const Projects = () => {
         maher_hero,
         maher_logo,
       ],
-      tags: ["UI/UX", "Mobile", "Dating"]
+      tags: ["UI/UX", "Mobile", "Dating"],
+      technologies: [
+        { name: "React Native", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+        { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
+        { name: "Firebase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" },
+        { name: "Figma", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" }
+      ]
     },
     {
       id: 2,
@@ -65,7 +75,13 @@ const Projects = () => {
         maher_hero,
         maher_hero
       ],
-      tags: ["E-commerce", "Mobile", "Shopping"]
+      tags: ["E-commerce", "Mobile", "Shopping"],
+      technologies: [
+        { name: "Flutter", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" },
+        { name: "Dart", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" },
+        { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
+        { name: "MongoDB", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" }
+      ]
     },
     {
       id: 3,
@@ -78,7 +94,13 @@ const Projects = () => {
         "/api/placeholder/600/400",
         "/api/placeholder/600/400"
       ],
-      tags: ["Fitness", "Health", "Mobile"]
+      tags: ["Fitness", "Health", "Mobile"],
+      technologies: [
+        { name: "Swift", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swift/swift-original.svg" },
+        { name: "Kotlin", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" },
+        { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
+        { name: "Adobe XD", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/xd/xd-original.svg" }
+      ]
     },
     {
       id: 4,
@@ -91,7 +113,13 @@ const Projects = () => {
         "/api/placeholder/600/400",
         "/api/placeholder/600/400"
       ],
-      tags: ["Branding", "Mobile", "Identity"]
+      tags: ["Branding", "Mobile", "Identity"],
+      technologies: [
+        { name: "Vue.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg" },
+        { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+        { name: "Tailwind CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+        { name: "Illustrator", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/illustrator/illustrator-original.svg" }
+      ]
     },
   ];
 
@@ -190,6 +218,21 @@ const Projects = () => {
                         alt={project.title}
                         className="project-image"
                       />
+
+                      {/* Tags Overlay */}
+                      <div className="project-tags-overlay">
+                        {project.tags.map((tag, tagIndex) => (
+                          <span 
+                            key={tagIndex} 
+                            className="tag-overlay"
+                            style={{
+                              transitionDelay: `${1.1 + (tagIndex * 0.1)}s`
+                            }}
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                   <div className="project-number">
@@ -205,12 +248,24 @@ const Projects = () => {
                   <h3 className="project-title">{project.title}</h3>
                   <p className="project-description">{project.description}</p>
 
-                  {/* Tags */}
-                  <div className="project-tags">
-                    {project.tags.map((tag, tagIndex) => (
-                      <span key={tagIndex} className="tag">
-                        {tag}
-                      </span>
+                  {/* Technologies */}
+                  <div className="project-technologies">
+                    {project.technologies.map((tech, techIndex) => (
+                      <div 
+                        key={techIndex} 
+                        className="tech-icon" 
+                        title={tech.name}
+                        style={{
+                          transitionDelay: `${0.9 + (techIndex * 0.1)}s`
+                        }}
+                      >
+                        <img 
+                          src={tech.icon} 
+                          alt={tech.name}
+                          width="32"
+                          height="32"
+                        />
+                      </div>
                     ))}
                   </div>
                 </div>
