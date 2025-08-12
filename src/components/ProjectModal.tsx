@@ -141,18 +141,21 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose })
         {/* Image Dots Navigation */}
         {project.images.length > 1 && (
           <div className="modal-dots-container">
-            {project.images.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToImage(index)}
-                className={`modal-dot ${
-                  index === currentImageIndex ? 'modal-dot-active' : ''
-                }`}
-                aria-label={`Go to image ${index + 1}`}
-              />
-            ))}
+            <div className="modal-dots-wrapper">
+              {project.images.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => goToImage(index)}
+                  className={`modal-dot ${
+                    index === currentImageIndex ? 'modal-dot-active' : ''
+                  }`}
+                  aria-label={`Go to image ${index + 1}`}
+                />
+              ))}
+            </div>
           </div>
         )}
+        
       </div>
     </div>
   );

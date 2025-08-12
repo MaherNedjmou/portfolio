@@ -3,6 +3,7 @@ import { EyeIcon } from 'lucide-react';
 import '../styles/projects.css';
 import maher_hero from '../assets/maher_hero.jpg';
 import maher_logo from '../assets/logo.png';
+import download from '../assets/download.jfif';
 import ProjectModal from './ProjectModal';
 
 // Define the Project interface
@@ -53,7 +54,7 @@ const Projects = () => {
       images: [
         maher_hero,
         maher_logo,
-        maher_hero,
+        download,
         maher_logo,
       ],
       tags: ["UI/UX", "Mobile", "Dating"],

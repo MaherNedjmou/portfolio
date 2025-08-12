@@ -52,12 +52,19 @@
 .modal-image-container {
   position: relative;
   background-color: var(--black-bg);
+  display: flex;
+  /* align-items: center; */
+  justify-content: center;
+  min-height: 400px;
+  max-height: 80vh;
 }
 
 .modal-image {
-  width: 100%;
-  height: 30rem;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
   display: block;
   transition: opacity 0.3s ease;
 }
@@ -76,6 +83,7 @@
   backdrop-filter: blur(10px);
   opacity: 0.7;
   transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  z-index: 20;
 }
 
 .modal-nav-btn:hover {
@@ -105,16 +113,29 @@
   backdrop-filter: blur(10px);
   opacity: 0;
   animation: fadeInUp 0.3s ease-out 0.5s forwards;
+  z-index: 20;
 }
 
 /* Dots Navigation */
 .modal-dots-container {
+  position: absolute;
+  bottom: 1rem;
+  width: 100%;
   display: flex;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 1rem 1.5rem 1.5rem;
   opacity: 0;
   animation: fadeInUp 0.3s ease-out 0.6s forwards;
+  z-index: 20;
+  border-radius: 1.5rem;
+}
+
+.modal-dots-wrapper {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem; 
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(10px);
 }
 
 .modal-dot {
@@ -166,20 +187,30 @@
 @media (max-width: 768px) {
   .modal-container {
     margin: 1rem;
-    max-height: 85vh;
+    max-height: 90vh;
   }
-
-  .modal-image {
-    height: 16rem;
+  
+  .modal-image-container {
+    min-height: 300px;
+    max-height: 70vh;
   }
-
+  
   .modal-nav-btn {
     padding: 0.5rem;
   }
-
+  
   .modal-close-btn {
     top: 0.75rem;
     right: 0.75rem;
+  }
+  
+  .modal-image-counter,
+  .modal-dots-container {
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .modal-dots-wrapper {
+    padding: 0.4rem 0.8rem;
   }
 }
 
@@ -187,26 +218,32 @@
   .modal-overlay {
     padding: 0.5rem;
   }
-
-  .modal-image {
-    height: 12rem;
+  
+  .modal-image-container {
+    min-height: 250px;
+    max-height: 65vh;
   }
-
+  
   .modal-nav-prev {
     left: 0.5rem;
   }
-
+  
   .modal-nav-next {
     right: 0.5rem;
   }
-
-  .modal-dots-container {
-    padding: 0.75rem 1rem 1rem;
-  }
-
+  
   .modal-dot {
     width: 0.625rem;
     height: 0.625rem;
+  }
+  
+  .modal-image-counter,
+  .modal-dots-container {
+    padding: 0.3rem 0.6rem;
+  }
+  
+  .modal-dots-wrapper {
+    padding: 0.3rem 0.6rem;
   }
 }
 
