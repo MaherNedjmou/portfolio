@@ -123,14 +123,12 @@ const Hero = () => {
 
             setupLogoMask();
 
-            // Cache h1 element
             const h1Element = overlayCopy.querySelector('h1') as HTMLElement | null;
 
-            // Create ScrollTrigger with proper initialization
             const trigger = scrollTrigger.create({
                 trigger: ".hero",
                 start: "top top",
-                end: `${window.innerHeight * 2.2}px`,
+                end: `${window.innerHeight * 1.7}px`,
                 pin: true,
                 pinSpacing: true,
                 scrub: 1,

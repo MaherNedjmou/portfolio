@@ -7,7 +7,7 @@ const Footer = () => {
     <footer className="footer">
       
         <div className="footer-copyright">
-          <p>&copy; {currentYear} - Made with ❤️ Using React & Vanilla CSS</p>
+          <p>&copy; {currentYear} - Made with ❤️ Using React & Vanilla CSS by me</p>
         </div>
       
     </footer>

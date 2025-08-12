@@ -321,7 +321,6 @@
 /* Hover effects for tech icons */
 .tech-icon:hover {
   transform: translateY(-8px) scale(1.1) rotate(5deg);
-  border-color: var(--gray-yellow-green);
   box-shadow: 
     0 10px 25px rgba(100, 255, 218, 0.2),
     0 0 20px rgba(100, 255, 218, 0.1);
@@ -338,7 +337,7 @@
   bottom: 0;
   background: radial-gradient(circle at center, rgba(100, 255, 218, 0.1) 0%, transparent 70%);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.1s ease;
   pointer-events: none;
 }
 
@@ -376,7 +375,7 @@
   font-size: 1rem;
   padding: 0.5rem 1rem;
   border-radius: 2rem;
-  border: 1px solid var(--gray-yellow-green);
+  border: 1px solid rgba(100, 255, 218, 0.3);
   opacity: 0.8;
 }
 

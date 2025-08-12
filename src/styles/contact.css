@@ -1,6 +1,6 @@
 /* Contact Container */
 .contact-container {
-  min-height: 100vh;
+  height: auto;
   background: var(--black-bg);
   color: #f1f5f9;
   position: relative;

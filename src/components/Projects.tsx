@@ -6,7 +6,6 @@ import maher_logo from '../assets/logo.png';
 import download from '../assets/download.jfif';
 import ProjectModal from './ProjectModal';
 
-// Define the Project interface
 interface Project {
   id: number;
   title: string;
@@ -48,8 +47,8 @@ const Projects = () => {
   const projects: Project[] = [
     {
       id: 1,
-      title: "Dating Mobile App Design",
-      description: "A modern and intuitive dating app interface designed to connect people through meaningful interactions. Features include profile browsing, matching system, and real-time messaging.",
+      title: "Nebulearn : Gamified E-learning Platform",
+      description: "Innovative e-learning platform for algerian CS students & teachers that combines gamification with interactive learning experiences. Features include courses, games, and a statistics dashboard.",
       image: maher_hero,
       images: [
         maher_hero,
@@ -57,18 +56,19 @@ const Projects = () => {
         download,
         maher_logo,
       ],
-      tags: ["UI/UX", "Mobile", "Dating"],
+      tags: ["E-learning", "Gamification", "Computer Science"],
       technologies: [
-        { name: "React Native", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
-        { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
-        { name: "Firebase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" },
-        { name: "Figma", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" }
+        { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+        { name: "CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" },
+        { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+        { name: "MySQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" },
+        { name: "Django REST", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" },
       ]
     },
     {
       id: 2,
-      title: "E-Commerce Mobile App Design",
-      description: "Complete e-commerce solution with seamless shopping experience. Includes product catalog, shopping cart, secure payment integration, and order tracking functionality.",
+      title: "Golden Spoon : Restaurant Website",
+      description: "A fancy and responsive restaurant website featuring a menu, reservation system, and location map.",
       image: maher_hero,
       images: [
         maher_hero,
@@ -76,18 +76,18 @@ const Projects = () => {
         maher_hero,
         maher_hero
       ],
-      tags: ["E-commerce", "Mobile", "Shopping"],
+      tags: ["Restaurant"],
       technologies: [
-        { name: "Flutter", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" },
-        { name: "Dart", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" },
-        { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
-        { name: "MongoDB", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" }
+        { name: "HTML", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" },
+        { name: "CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" },
+        { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+        { name: "PHP", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" },
       ]
     },
     {
       id: 3,
-      title: "Fitness Mobile App Design",
-      description: "Comprehensive fitness tracking application with workout plans, progress monitoring, and social features. Designed to motivate users in their fitness journey.",
+      title: "LBoulot : Job Matching Platform",
+      description: "A website designed to help job seekers & employers connect efficiently. Features include job listings, application tracking, and a chat system for direct communication.",
       image: "/api/placeholder/600/400",
       images: [
         "/api/placeholder/600/400",
@@ -95,18 +95,20 @@ const Projects = () => {
         "/api/placeholder/600/400",
         "/api/placeholder/600/400"
       ],
-      tags: ["Fitness", "Health", "Mobile"],
+      tags: ["Recruitment", "Job Portal"],
       technologies: [
-        { name: "Swift", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swift/swift-original.svg" },
-        { name: "Kotlin", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" },
-        { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
-        { name: "Adobe XD", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/xd/xd-original.svg" }
+        { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+        { name: "MUI", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/materialui/materialui-original.svg" },
+        { name: "Express", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" },
+        { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
+        { name: "MongoDB", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" },
+        { name: "Socket.IO", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/socketio/socketio-original.svg" },
       ]
     },
     {
       id: 4,
-      title: "Branding & Mobile App Design",
-      description: "Complete brand identity and mobile app design package. From logo creation to full app interface, ensuring consistent brand experience across all touchpoints.",
+      title: "Apex Performance : Gym Management & Workout Tracker",
+      description: " A comprehensive gym management system that allows owners to manage their gym and members, and provides trainers with a workout & diet planner for their clients.",
       image: "/api/placeholder/600/400",
       images: [
         "/api/placeholder/600/400",
@@ -114,12 +116,14 @@ const Projects = () => {
         "/api/placeholder/600/400",
         "/api/placeholder/600/400"
       ],
-      tags: ["Branding", "Mobile", "Identity"],
+      tags: ["Gym", "Workout", "Diet", "Management"],
       technologies: [
-        { name: "Vue.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg" },
-        { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
-        { name: "Tailwind CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
-        { name: "Illustrator", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/illustrator/illustrator-original.svg" }
+        { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+        { name: "MUI", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/materialui/materialui-original.svg" },
+        { name: "Express", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" },
+        { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
+        { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
+        { name: "Redis", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" },
       ]
     },
   ];
@@ -181,7 +185,7 @@ const Projects = () => {
               My <span className="highlight">Projects</span>
             </h2>
             <p className="section-description">
-              Explore my latest work showcasing innovative designs and user-centered solutions
+              Here are some of the projects I've worked on
             </p>
           </div>
 
@@ -276,7 +280,7 @@ const Projects = () => {
 
           {/* View All Projects Button */}
           <div className="view-all-container">
-            <button className="btn-outline">View All Projects</button>
+            <button className="btn-outline">Other Projects</button>
           </div>
         </div>
       </section>
