@@ -1,9 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { EyeIcon } from 'lucide-react';
 import '../styles/projects.css';
-import maher_hero from '../assets/maher_hero.jpg';
-import maher_logo from '../assets/logo.png';
-import download from '../assets/download.jfif';
 import ProjectModal from './ProjectModal';
 
 interface Project {
@@ -49,12 +46,17 @@ const Projects = () => {
       id: 1,
       title: "Nebulearn : Gamified E-learning Platform",
       description: "Innovative e-learning platform for algerian CS students & teachers that combines gamification with interactive learning experiences. Features include courses, games, and a statistics dashboard.",
-      image: maher_hero,
+      image: "https://res.cloudinary.com/dxostkajd/image/upload/v1755370761/Nebulearn-logo_lfbytd.png",
       images: [
-        maher_hero,
-        maher_logo,
-        download,
-        maher_logo,
+        "https://res.cloudinary.com/dxostkajd/image/upload/hero_lzxori.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755368688/why_td3ehj.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755368685/footer_vkdw8t.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755371192/signup_rd4pwg.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755368684/courses_xdxe4n.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755368685/crashing-ship_pi7dew.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755368686/quiz-invaders_w18p0r.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755368685/add-course_xblrko.png"
+
       ],
       tags: ["E-learning", "Gamification", "Computer Science"],
       technologies: [
@@ -69,12 +71,12 @@ const Projects = () => {
       id: 2,
       title: "Golden Spoon : Restaurant Website",
       description: "A fancy and responsive restaurant website featuring a menu, reservation system, and location map.",
-      image: maher_hero,
+      image: "https://res.cloudinary.com/dxostkajd/image/upload/v1755378435/Golden-spoon-logo_rhtkcx.png",
       images: [
-        maher_hero,
-        maher_hero,
-        maher_hero,
-        maher_hero
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755378437/hero_n4l00o.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755378437/menu_efptw1.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755378441/reservation_nm7ku0.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755378553/rating_octfi8.png"
       ],
       tags: ["Restaurant"],
       technologies: [
@@ -88,12 +90,18 @@ const Projects = () => {
       id: 3,
       title: "LBoulot : Job Matching Platform",
       description: "A website designed to help job seekers & employers connect efficiently. Features include job listings, application tracking, and a chat system for direct communication.",
-      image: "/api/placeholder/600/400",
+      image: "https://res.cloudinary.com/dxostkajd/image/upload/v1755380365/lboulot-logo_kzluau.png",
       images: [
-        "/api/placeholder/600/400",
-        "/api/placeholder/600/400",
-        "/api/placeholder/600/400",
-        "/api/placeholder/600/400"
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755380362/hero_tx0m87.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755380356/comment_zyq1wx.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755380357/contact_n33a3h.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755380364/jobseeker-save_czdm72.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755380358/employer_zzxjyn.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755380371/verif_xbmovb.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755380367/premium_gsiftb.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755380360/expenses_hmersa.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755380369/users_nll8eq.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1755380373/wilaya_coaamw.png",
       ],
       tags: ["Recruitment", "Job Portal"],
       technologies: [

@@ -29,7 +29,6 @@ const skills_ml = [
   { name: "NumPy", class: "devicon-numpy-plain colored" },
   { name: "Pandas", class: "devicon-pandas-plain colored" },
   { name: "PyTorch", class: "devicon-pytorch-plain colored" },
-  { name: "TorchAudio", class: "devicon-pytorch-plain colored" },
 ];
 
 const skills_tools = [

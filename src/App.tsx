@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import gsap from 'gsap'
+import scrollTrigger from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
 import './App.css'
 import LoadingScreen from './components/LoadingScreen'
 import Navbar from './components/Navbar'
@@ -9,6 +12,15 @@ import Skills from './components/Skills'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ScrollProgress from './components/ScrollProgress'
+
+gsap.registerPlugin(scrollTrigger);
+
+const lenis = new Lenis();
+lenis.on('scroll', scrollTrigger.update);
+gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+});
+gsap.ticker.lagSmoothing(0);
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)

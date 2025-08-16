@@ -93,16 +93,15 @@
 }
 
 .title-highlight {
-    color: var(--black-bg);
     font-weight: 700;
     font-size: 1.3rem;
-    background: linear-gradient(90deg, var(--gray-yellow-green) 0%, var(--blue-sky) 100%);
+    background: var(--black-bg);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     transition: color 0.3s ease;
     text-decoration: underline;
-    text-decoration-color: var(--gray-yellow-green);
+    text-decoration-color: var(--black-bg);
 }
 
 
@@ -257,7 +256,6 @@
     animation: float3 7s ease-in-out infinite;
 }
 
-/* Animation Keyframes */
 @keyframes slideInFromLeft {
     from {
         opacity: 0;

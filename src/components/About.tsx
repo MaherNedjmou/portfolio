@@ -45,7 +45,7 @@ const About = () => {
                 <div className='about-container'>
                     <div className="about-content" ref={contentRef}>
                     <h3 className="about-subtitle">HELLO</h3>
-                    <h1 className="about-title">I'M <span>MAHER</span></h1>
+                    <h1 className="about-title">I'M MAHER</h1>
                     <p className="about-description">
                         A passionate data scientist & web developer with a strong focus on front-end development. 
                         My expertise lies in <span className="title-highlight">MERN</span> stack , and I have a keen eye for UI/UX design. 

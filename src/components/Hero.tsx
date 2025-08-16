@@ -5,17 +5,8 @@ import maher from '../assets/maher_hero.png'
 import { logoData } from '../assets/logo'
 import gsap from 'gsap'
 import scrollTrigger from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
 import "../styles/hero.css"
 
-gsap.registerPlugin(scrollTrigger);
-
-const lenis = new Lenis();
-lenis.on('scroll', scrollTrigger.update);
-gsap.ticker.add((time) => {
-    lenis.raf(time * 1000);
-});
-gsap.ticker.lagSmoothing(0);
 
 const Hero = () => {
     const initialized = useRef(false);
