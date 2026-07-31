@@ -1,12 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
 
 :root {
-    --dark-gray: #273721;
-    --blue-sky: #456F77;
-    --gray-yellow-green: #656E45;
-    --gray-orange: #B7A383;
-    --light-azure: #C6D0D4;
-    --black-bg: #111117;
+    --dark-gray: #1E293B;
+    --blue-sky: #4F8EF7;       /* Accent */
+    --gray-yellow-green: #5b769b;
+    --gray-orange: #64748B;
+    --light-azure: #CBD5E1;
+    --black-bg: #020617;
 }
 
 * {
@@ -18,7 +18,7 @@
 
 body {
     font-family: "DM Sans", sans-serif;
-    background-color: #111117;
+    background-color: var(--black-bg);
     color: #fff;
     overflow-x: hidden;
 }
@@ -55,6 +55,6 @@ section {
 }
 
 ::selection {
-    background-color: rgba(22, 202, 160, 0.377);
+    background-color: #3c84e9a2;
     color: #000;
 }

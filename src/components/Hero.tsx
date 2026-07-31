@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import bg from '../assets/maher_hero.jpg'
 import logo from '../assets/logo.png'
-import maher from '../assets/maher_hero.png'
+import bg from '../assets/maher_hero - Copy.jpg'
+import maher from '../assets/maher_hero - Copy.png'
 import { logoData } from '../assets/logo'
 import gsap from 'gsap'
 import scrollTrigger from 'gsap/ScrollTrigger'
@@ -227,7 +227,7 @@ const Hero = () => {
                 <img src={maher} alt="" loading="eager" />
 
                 <div className="hero-img-copy">
-                    <p>Scroll down</p>
+                    <p>Scroll</p>
                     <div className="scroll-arrow">
                         <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
                             <path d="M8 2L8 16M8 16L3 11M8 16L13 11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -245,7 +245,7 @@ const Hero = () => {
                                 <path id='logoMask' d={logoData}></path>
                             </mask>
                         </defs>
-                        <rect width="100%" height="100%" fill="#111117" mask="url(#logoRevealMask)" />
+                        <rect width="100%" height="100%" fill={'var(--black-bg)'} mask="url(#logoRevealMask)" />
                     </svg>
                 </div>
             </div>
@@ -254,7 +254,7 @@ const Hero = () => {
             <div className="overlay-copy">
                 <h1>
                     Web Developer <br/>
-                    AI/ML Engineer <br/>
+                    Data Scientist <br/>
                     & Designer
                 </h1>
             </div>

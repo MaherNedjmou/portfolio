@@ -9,7 +9,6 @@ const skills_frontend = [
   { name: "React", class: "devicon-react-original colored" },
   { name: "Next.js", class: "devicon-nextjs-line colored" },
   { name: "Tailwind CSS", class: "devicon-tailwindcss-plain colored" },
-  { name: "Material UI", class: "devicon-materialui-plain colored" },
 ];
 
 const skills_backend = [
@@ -21,34 +20,28 @@ const skills_backend = [
 const skills_database = [
   { name: "MongoDB", class: "devicon-mongodb-plain colored" },
   { name: "PostgreSQL", class: "devicon-postgresql-plain colored" },
-  { name: "MySQL", class: "devicon-mysql-plain colored" },
 ];
 
 const skills_ml = [
   { name: "Python", class: "devicon-python-plain colored" },
-  { name: "NumPy", class: "devicon-numpy-plain colored" },
-  { name: "Pandas", class: "devicon-pandas-plain colored" },
-  { name: "PyTorch", class: "devicon-pytorch-plain colored" },
 ];
 
 const skills_tools = [
   { name: "Git", class: "devicon-git-plain colored" },
   { name: "GitHub", class: "devicon-github-original colored" },
-  { name: "Figma", class: "devicon-figma-plain colored" },
-  { name: "Canva", class: "devicon-canva-plain colored" },
+  { name: "Docker", class: "devicon-docker-plain colored" },
 ];
 
-const skillCategories = [
-  { title: "Frontend", skills: skills_frontend},
-  { title: "Backend", skills: skills_backend},
-  { title: "Database", skills: skills_database},
-  { title: "ML & Data", skills: skills_ml},
-  { title: "Tools", skills: skills_tools},
+const allSkills = [
+  ...skills_frontend,
+  ...skills_backend,
+  ...skills_database,
+  ...skills_ml,
+  ...skills_tools,
 ];
 
 const Skills = () => {
   const sectionRef = useRef(null);
-  const categoryRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [isVisible, setIsVisible] = useState(false);
   const [animatedCards, setAnimatedCards] = useState<Set<string>>(new Set());
   const [hoveredSkill] = useState<string | null>(null);
@@ -66,80 +59,37 @@ const Skills = () => {
       }
     );
 
-    // Observer for individual categories
-    const categoryObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const categoryIndex = parseInt(entry.target.getAttribute('data-category-index') || '0');
-            const category = skillCategories[categoryIndex];
-            
-            // Animate cards in this category sequentially
-            category.skills.forEach((skill, skillIndex) => {
-              const cardKey = `${category.title}-${skill.name}`;
-              const delay = skillIndex * 100;
-              
-              setTimeout(() => {
-                setAnimatedCards(prev => new Set([...prev, cardKey]));
-              }, delay);
-            });
-          }
-        });
-      },
-      {
-        threshold: 0.4,
-        rootMargin: "0px 0px -100px 0px"
-      }
-    );
-    
-    // Observe the main section
     if (sectionRef.current) {
       sectionObserver.observe(sectionRef.current);
     }
 
-    // Observe each category
-    categoryRefs.current.forEach((ref) => {
-      if (ref) {
-        categoryObserver.observe(ref);
-      }
+    allSkills.forEach((skill, skillIndex) => {
+      const timeout = setTimeout(() => {
+        setAnimatedCards(prev => new Set([...prev, skill.name]));
+      }, skillIndex * 100);
+      return () => clearTimeout(timeout);
     });
     
     return () => {
       sectionObserver.disconnect();
-      categoryObserver.disconnect();
     };
   }, []);
 
   return (
     <section className="skills-section" ref={sectionRef}>
       <div className="skills-content">
-        <h2 className={`${isVisible ? " skills-title" : ""}`}>
-          My <span className="highlight">Skills</span>
-        </h2>
-        
-        <div className={`skills-subtitle${isVisible ? " skills-subtitle-animate" : ""}`}>
-          Languages, frameworks, and tools I use and love
+        <div className={`skills-header ${isVisible ? 'skills-header-animate' : ''}`}>
+            <h2 className="skills-heading-title">
+                My Skills
+            </h2>
+            <p className="skills-heading-description">
+                Technologies I'm working with
+            </p>
         </div>
 
-        {/* Skills Categories */}
-        <div className="skills-categories">
-          {skillCategories.map((category, categoryIndex) => (
-            <div 
-              key={category.title}
-              ref={(el) => {categoryRefs.current[categoryIndex] = el}}
-              data-category-index={categoryIndex}
-              className={`skills-category${isVisible ? " skills-category-animate" : ""}`}
-              style={{ 
-                animationDelay: `${categoryIndex * 0.2}s`
-              }}
-            >
-              <div className="category-header">
-                <h3 className="category-title">{category.title}</h3>
-              </div>
-              
-              <div className="skills-list">
-                {category.skills.map((skill) => {
-                  const cardKey = `${category.title}-${skill.name}`;
+        <div className={`skills-list${isVisible ? " skills-category-animate" : ""}`}>
+          {allSkills.map((skill) => {
+                  const cardKey = skill.name;
                   const isCardAnimated = animatedCards.has(cardKey);
                   
                   return (
@@ -165,10 +115,7 @@ const Skills = () => {
                       </div>
                     </div>
                   );
-                })}
-              </div>
-            </div>
-          ))}
+          })}
         </div>
       </div>
     </section>

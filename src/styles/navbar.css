@@ -16,7 +16,7 @@
 .navbar-toggle {
   padding: 0.75rem;
   border-radius: 0.5rem;
-  background-color: #656e4598;
+  background-color: var(--gray-yellow-green);
   backdrop-filter: blur(4px);
   border: 1px solid rgba(255, 255, 255, 0.3);
   color: white;
@@ -25,8 +25,6 @@
 }
 
 .navbar-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.3);
-  border: 1px solid var(--gray-yellow-green);
   scale: 1.1;
 }
 
@@ -94,7 +92,7 @@
 }
 
 .menu-item:hover {
-  color: rgba(153, 173, 164, 0.993);
+  color: var(--blue-sky);
 }
 
 

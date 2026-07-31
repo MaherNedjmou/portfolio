@@ -1,16 +1,19 @@
-import { useEffect, useRef } from 'react'
-import maherAbout from '../assets/maher_about.png'
-import reactIcon from '../assets/reactjs_icon.png'
-import nodeIcon from '../assets/nodejs_icon.png'
-import pythonIcon from '../assets/python_icon.png'
-import groovedBg from '../assets/grooves.png'
+import { useEffect, useRef, useState } from 'react'
 import '../styles/about.css'
+import { FaFileDownload } from "react-icons/fa";
+
+const stats = [
+    { value: 4, suffix: '+', label: 'Years Experience' },
+    { value: 10, suffix: '+', label: 'Projects' },
+    { value: 15, suffix: '+', label: 'Satisfied Clients' },
+]
 
 const About = () => {
     const sectionRef = useRef(null)
     const contentRef = useRef(null)
-    const imageRef = useRef(null)
     const statsRef = useRef(null)
+    const [counts, setCounts] = useState(stats.map(() => 0))
+    const hasAnimated = useRef(false)
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -18,6 +21,11 @@ const About = () => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('animate-in')
+
+                        if (entry.target === statsRef.current && !hasAnimated.current) {
+                            hasAnimated.current = true
+                            animateCounts()
+                        }
                     }
                 })
             },
@@ -27,7 +35,7 @@ const About = () => {
             }
         )
 
-        const elements = [contentRef.current, imageRef.current, statsRef.current]
+        const elements = [contentRef.current, statsRef.current]
         elements.forEach((el) => {
             if (el) observer.observe(el)
         })
@@ -39,69 +47,59 @@ const About = () => {
         }
     }, [])
 
+    const animateCounts = () => {
+        const duration = 1500
+        const startTime = performance.now()
+
+        const tick = (now : number) => {
+            const progress = Math.min((now - startTime) / duration, 1)
+            const eased = 1 - Math.pow(1 - progress, 3)
+
+            setCounts(stats.map((stat) => Math.round(stat.value * eased)))
+
+            if (progress < 1) {
+                requestAnimationFrame(tick)
+            }
+        }
+
+        requestAnimationFrame(tick)
+    }
+
     return (
         <section className="about-section" ref={sectionRef}>
             <div className="about-radius">
                 <div className='about-container'>
                     <div className="about-content" ref={contentRef}>
-                    <h3 className="about-subtitle">HELLO</h3>
-                    <h1 className="about-title">I'M MAHER</h1>
-                    <p className="about-description">
-                        A passionate data scientist & web developer with a strong focus on front-end development. 
-                        My expertise lies in <span className="title-highlight">MERN</span> stack , and I have a keen eye for UI/UX design. 
-                        I am currently pursuing a Master's degree in Data Science & AI at University 2 of Constantine - Algeria .
-                    </p>
-                    
-                    <div className="about-stats" ref={statsRef}>
-                        <div className="stat-item">
-                            <div className="stat-icon">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                    <path d="M16.667 7.5L8.33366 15.8333L3.33366 10.8333" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                                </svg>
-                            </div>
-                            <span className="stat-number">2+</span>
-                            <span className="stat-label">Years Experience</span>
+                        <h3 className="about-subtitle">HELLO</h3>
+                        <h1 className="about-title">I'M MAHER</h1>
+                        <p className="about-description">
+                            A full-stack web developer with a strong frontend orientation.
+                            I’m also a Data Scientist & AI engineer.
+                            I love building clean and interactive web apps, and when I’m not doing that, I’m probably training AI models.
+                            So yeah … that’s me.
+                        </p>
+
+                        <div className="about-stats" ref={statsRef}>
+                            {stats.map((stat, i) => (
+                                <div className="stat-item" key={stat.label}>
+                                    <span className="stat-number">{counts[i]}{stat.suffix}</span>
+                                    <span className="stat-label">{stat.label}</span>
+                                </div>
+                            ))}
                         </div>
-                        
-                        <div className="stat-item">
-                            <div className="stat-icon">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                    <path d="M16.667 7.5L8.33366 15.8333L3.33366 10.8333" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                                </svg>
-                            </div>
-                            <span className="stat-number">10+</span>
-                            <span className="stat-label">Completed Project</span>
-                        </div>
-                        
-                        <div className="stat-item">
-                            <div className="stat-icon">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                    <path d="M16.667 7.5L8.33366 15.8333L3.33366 10.8333" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                                </svg>
-                            </div>
-                            <span className="stat-number">5+</span>
-                            <span className="stat-label">Languages</span>
-                        </div>
+                        <p className="about-quote">
+                            "I build things that work, and work well."
+                        </p>
+
+                        <a
+                            href="/cv.pdf"
+                            download
+                            className="about-cv-btn"
+                        >
+                            Download CV
+                            <FaFileDownload />
+                        </a>
                     </div>
-                </div>
-                
-                <div className="about-image" ref={imageRef}>
-                    {/* Blob background */}
-                    <div className="blob-background" style={{backgroundImage: `url(${groovedBg})`}}></div>
-                    
-                    <img src={maherAbout} alt="Maher" />
-                    
-                    {/* Floating tech icons */}
-                    <div className="floating-icon icon-1">
-                        <img src={reactIcon} alt="React" />
-                    </div>
-                    <div className="floating-icon icon-2">
-                        <img src={nodeIcon} alt="Node.js" />
-                    </div>
-                    <div className="floating-icon icon-3">
-                        <img src={pythonIcon} alt="Python" />
-                    </div>
-                </div>
                 </div>
             </div>
         </section>

@@ -53,7 +53,6 @@
   position: relative;
   background-color: var(--black-bg);
   display: flex;
-  /* align-items: center; */
   justify-content: center;
   min-height: 400px;
   max-height: 80vh;
@@ -149,17 +148,17 @@
 }
 
 .modal-dot:hover {
-  background-color: rgba(100, 255, 218, 0.6);
+  background-color: var(--light-azure);
   transform: scale(1.2);
 }
 
 .modal-dot-active {
-  background-color: rgba(100, 255, 218, 0.6);
+  background-color: var(--light-azure);
   transform: scale(1.2);
 }
 
 .modal-dot-active:hover {
-  background-color: rgba(100, 255, 218, 0.6);
+  background-color: var(--light-azure);
 }
 
 /* Animations */

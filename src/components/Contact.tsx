@@ -1,5 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
-import { Mail, Locate, Linkedin, Send, User, MessageCircle } from 'lucide-react';
+import { FaLinkedinIn } from "react-icons/fa6";
+import { IoMdMail } from "react-icons/io";
+import { MdMyLocation } from "react-icons/md";
+import { FaUser } from "react-icons/fa6";
+import { IoSend } from "react-icons/io5";
+import { FaMessage } from "react-icons/fa6";
 import contact_img from '../assets/contact_pfp.png';
 import '../styles/contact.css';
 
@@ -73,21 +78,21 @@ const Contact = () => {
 
   const contactMethods = [
     {
-      icon: Linkedin,
+      icon: FaLinkedinIn,
       label: 'LINKEDIN',
       value: 'Maher Nedjmou',
       href: 'https://linkedin.com',
       color: 'linkedin-color'
     },
     {
-      icon: Mail,
+      icon: IoMdMail,
       label: 'EMAIL',
       value: 'mahernedjmou@gmail.com',
       href: 'mailto:hello@example.com',
       color: 'mail-color'
     },
     {
-      icon: Locate,
+      icon: MdMyLocation,
       label: 'LOCATION',
       value: 'Constantine, Algeria',
       href: 'https://maps.google.com',
@@ -106,12 +111,12 @@ const Contact = () => {
       <div className="contact-content">
         {/* Header Section */}
         <header className="header-section">
-          <div className="title-container">
-            <h2 className="contact-title">Contact Me</h2>
-          </div>
           <p className="header-description">
-            Let's collaborate and bring your ideas to life
+            Have an idea you want to make it alive ?
           </p>
+          <div className="title-container">
+            <h2 className="contact-title">Better Call Maher</h2>
+          </div>
         </header>
 
         <div className="content-grid">
@@ -123,7 +128,6 @@ const Contact = () => {
                 <div className="profile-picture">
                     <img className="profile-picture-inner" src={contact_img} alt="Profile Picture" />
                 </div>
-                <div className="online-status"></div>
               </div>
             </div>
 
@@ -161,7 +165,7 @@ const Contact = () => {
             <div ref={formRef} className="contact-form">
               {/* Name Input */}
               <div className="input-group">
-                <User size={20} className="input-icon" />
+                <FaUser size={20} className="input-icon" />
                 <input
                   type="text"
                   name="name"
@@ -175,7 +179,7 @@ const Contact = () => {
 
               {/* Email Input */}
               <div className="input-group">
-                <Mail size={20} className="input-icon" />
+                <IoMdMail size={20} className="input-icon" />
                 <input
                   type="email"
                   name="email"
@@ -189,7 +193,7 @@ const Contact = () => {
 
               {/* Message Textarea */}
               <div className="input-group">
-                <MessageCircle size={20} className="textarea-icon" />
+                <FaMessage size={20} className="textarea-icon" />
                 <textarea
                   name="message"
                   value={formData.message}
@@ -224,7 +228,7 @@ const Contact = () => {
                   </>
                 ) : (
                   <>
-                    <Send size={20} />
+                    <IoSend size={20} />
                     <span>Send Message</span>
                   </>
                 )}

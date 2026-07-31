@@ -190,7 +190,7 @@ const Projects = () => {
             className={`section-header ${headerVisible ? 'header-animate' : ''}`}
           >
             <h2 className="section-title">
-              My <span className="highlight">Projects</span>
+              My Projects
             </h2>
             <p className="section-description">
               Here are some of the projects I've worked on

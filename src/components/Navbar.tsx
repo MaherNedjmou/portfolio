@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { IoMenuOutline } from "react-icons/io5";
+import { IoCloseOutline } from "react-icons/io5";
+
 import '../styles/navbar.css';
 
 
@@ -35,7 +37,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
       {/* Navbar */}
       <nav className="navbar">
         <button onClick={toggleMenu} className="navbar-toggle">
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {isMenuOpen ? <IoCloseOutline size={26} /> : <IoMenuOutline size={26} />}
         </button>
       </nav>
 

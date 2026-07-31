@@ -142,17 +142,6 @@
   color: white;
 }
 
-.online-status {
-  position: absolute;
-  bottom: -0.5rem;
-  right: -0.5rem;
-  width: 2rem;
-  height: 2rem;
-  background-color: #10b981;
-  border-radius: 50%;
-  border: 4px solid #1e293b;
-  animation: pulse 2s ease-in-out infinite;
-}
 
 /* Contact Methods */
 .contact-methods {
@@ -403,15 +392,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
   }
 }
 
