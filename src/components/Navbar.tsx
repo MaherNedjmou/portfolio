@@ -1,21 +1,33 @@
 import { useState } from 'react';
-import { IoMenuOutline } from "react-icons/io5";
-import { IoCloseOutline } from "react-icons/io5";
+import { IoMenuOutline, IoCloseOutline } from "react-icons/io5";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { IoLogoWhatsapp } from "react-icons/io";
+import { IoMdMail } from "react-icons/io";
+import { MdLanguage } from "react-icons/md";
 
 import '../styles/navbar.css';
 
 
 interface NavbarProps {
   onNavigate?: (section: string) => void;
-  logo?: string; 
+  logo?: string;
 }
+
+const languages = [
+  { code: 'en', label: 'English' },
+  { code: 'fr', label: 'Français' },
+  { code: 'ar', label: 'العربية' },
+];
 
 const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isLangOpen, setIsLangOpen] = useState(false);
+  const [currentLang, setCurrentLang] = useState('en');
 
   const menuItems = [
     'HOME',
     'ABOUT',
+    'SERVICES',
     'PROJECTS',
     'SKILLS',
     'CONTACT',
@@ -23,6 +35,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
+    setIsLangOpen(false);
   };
 
   const handleItemClick = (item: string) => {
@@ -30,6 +43,12 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
       onNavigate(item);
     }
     setIsMenuOpen(false);
+  };
+
+  const handleLangSelect = (code: string) => {
+    setCurrentLang(code);
+    setIsLangOpen(false);
+    // TODO: hook this into your i18n logic
   };
 
   return (
@@ -56,10 +75,71 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                 </div>
               ))}
             </div>
+
+            <div className="menu-footer">
+              <div className="menu-socials">
+                <a
+                  href="https://github.com/your-profile"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="menu-social-icon"
+                  aria-label="GitHub"
+                >
+                  <FaGithub />
+                </a>
+                <a
+                  href="https://linkedin.com/in/your-profile"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="menu-social-icon"
+                  aria-label="LinkedIn"
+                >
+                  <FaLinkedin />
+                </a>
+                <a
+                  href="https://wa.me/yourphonenumber"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="menu-social-icon"
+                  aria-label="WhatsApp"
+                >
+                  <IoLogoWhatsapp />
+                </a>
+                <a
+                  href="mailto:you@example.com"
+                  className="menu-social-icon"
+                  aria-label="Email"
+                >
+                  <IoMdMail />
+                </a>
+              </div>
+
+              <div className="menu-lang">
+                <button
+                  className="menu-lang-toggle"
+                  onClick={() => setIsLangOpen(!isLangOpen)}
+                >
+                  <MdLanguage />
+                  <span>{currentLang.toUpperCase()}</span>
+                </button>
+
+                <div className={`menu-lang-dropdown ${isLangOpen ? 'menu-lang-dropdown--open' : ''}`}>
+                  {languages.map((lang) => (
+                    <div
+                      key={lang.code}
+                      className={`menu-lang-option ${currentLang === lang.code ? 'menu-lang-option--active' : ''}`}
+                      onClick={() => handleLangSelect(lang.code)}
+                    >
+                      {lang.label}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      
+
     </>
   );
 };

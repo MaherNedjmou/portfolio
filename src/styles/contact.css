@@ -7,38 +7,6 @@
   overflow: hidden;
 }
 
-/* Animated Background Elements */
-.background-elements {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.bg-element {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  animation: pulse 4s ease-in-out infinite;
-}
-
-.bg-element-1 {
-  top: -10rem;
-  right: -10rem;
-  width: 20rem;
-  height: 20rem;
-  background: linear-gradient(135deg, rgba(100, 255, 218, 0.3)  , rgba(147, 51, 234, 0.2));
-}
-
-.bg-element-2 {
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 24rem;
-  height: 24rem;
-  background: linear-gradient(135deg, rgba(100, 255, 188, 0.146), rgba(236, 72, 153, 0.1));
-  animation: spin 20s linear infinite;
-}
 
 /* Main Content */
 .contact-content {
@@ -48,6 +16,7 @@
   margin: 0 auto;
   padding: 4rem 1.5rem;
 }
+
 
 /* Header Section */
 .header-section {
@@ -79,7 +48,7 @@
   align-items: start;
 }
 
-/* Animation Classes - ADDED */
+/* Animation Classes */
 .slide-out-left {
   opacity: 0;
   transform: translateX(-4rem);
@@ -106,18 +75,22 @@
 .contact-info-section {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Profile Section */
 .profile-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
+  gap: 1.25rem;
 }
 
 .profile-picture-container {
   position: relative;
   display: inline-block;
-  margin-bottom: 2rem;
 }
 
 .profile-picture {
@@ -140,86 +113,39 @@
   font-size: 2rem;
   font-weight: bold;
   color: white;
+  object-fit: cover;
 }
 
-
-/* Contact Methods */
-.contact-methods {
+.profile-location {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--light-azure);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.profile-location svg {
+  color: var(--blue-sky);
+}
+
+.profile-socials {
+  display: flex;
   gap: 1.5rem;
 }
 
-.contact-method-item {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  border-radius: 1rem;
-  background-color: rgba(30, 41, 59, 0.5);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(71, 85, 105, 0.5);
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.3s ease;
-}
-
-.contact-method-item:hover {
-  border-color: rgba(100, 255, 219, 0.53);
-  transform: scale(1.02);
-}
-
-.contact-method-icon {
-  padding: 0.75rem;
-  border-radius: 0.75rem;
+.profile-social-icon {
   color: white;
+  font-size: 1.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: box-shadow 0.3s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.mail-color {
-  background: #7495bed0;
-}
-
-.linkedin-color {
-  background: #0076b5cb;
-}
-
-.location-color {
-  background: #f59f0be1;
-}
-
-.contact-method-item:hover {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-}
-
-.contact-method-info {
-  flex: 1;
-}
-
-.contact-method-label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #94a3b8;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin: 0 0 0.25rem 0;
-}
-
-.contact-method-value {
-  font-size: 1.125rem;
-  font-weight: 500;
-  color: #e2e8f0;
-  margin: 0;
-  transition: color 0.3s ease;
-  text-transform: none;
-}
-
-.contact-method-item:hover .contact-method-value {
-  color: white;
+.profile-social-icon:hover {
+  color: var(--blue-sky);
+  transform: translateY(-3px);
 }
 
 
@@ -302,7 +228,7 @@
 
 .form-input:focus,
 .form-textarea:focus {
-  border-color: rgba(100, 255, 219, 0.53);
+  border-color: var(--blue-sky);
   background-color: rgba(15, 23, 42, 0.7);
 }
 
@@ -419,11 +345,11 @@
     grid-template-columns: 1fr;
     gap: 3rem;
   }
-  
+
   .contact-info-section {
     text-align: center;
   }
-  
+
   .header-section {
     margin-bottom: 3rem;
   }
@@ -433,17 +359,17 @@
   .contact-content {
     padding: 2rem 1rem;
   }
-  
+
   .main-title {
     font-size: 2.5rem;
   }
-  
-  .social-links {
-    gap: 0.75rem;
-  }
-  
+
   .form-section {
     padding: 1.5rem;
+  }
+
+  .profile-social-icon {
+    font-size: 1.25rem;
   }
 }
 
@@ -452,21 +378,21 @@
     font-size: 2rem;
     letter-spacing: 0.1em;
   }
-  
+
   .profile-picture {
     width: 6rem;
     height: 6rem;
   }
-  
+
   .profile-picture-inner {
     font-size: 1.5rem;
   }
-  
-  .social-links {
+
+  .profile-socials {
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 1rem;
   }
-  
+
   .content-grid {
     gap: 2rem;
   }

@@ -88,7 +88,7 @@ const About = () => {
                             ))}
                         </div>
                         <p className="about-quote">
-                            "I build things that work, and work well."
+                            "I build things that work, and work well"
                         </p>
 
                         <a

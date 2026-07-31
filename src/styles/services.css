@@ -24,15 +24,14 @@
 }
 
 .services-subtitle {
-    color: var(--gray-yellow-green);
-    font-size: 1rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.2rem;
-    margin-bottom: 0.75rem;
+    color: var(--light-azure);
+    font-size: 1.2rem;
+    max-width: 32rem;
+    margin: 0 auto;
+    line-height: 1.6;
     transform: translateY(30px);
     opacity: 0;
-    transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) 0.2s;
+    transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) 0.4s;
 }
 
 .services-header.services-header-animate .services-subtitle {
@@ -45,7 +44,7 @@
     font-size: 3rem;
     font-weight: bold;
     line-height: 1.2;
-    margin: 0;
+    margin-bottom: 1rem;
     transform: translateY(30px);
     opacity: 0;
     transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) 0.4s;
@@ -68,13 +67,17 @@
 }
 
 .service-card {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--dark-gray);
+    border: 1px solid var(--blue-sky);
     border-radius: 1rem;
     padding: 1.75rem;
     opacity: 0;
     transform: translateY(40px);
-    transition: opacity 0.7s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease, background 0.3s ease;
+    transition: opacity 0.7s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease, background 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
 }
 
 .services-grid.services-grid-animate .service-card {
@@ -83,8 +86,7 @@
 }
 
 .service-card:hover {
-    border-color: var(--gray-yellow-green);
-    background: linear-gradient(135deg, rgba(100, 255, 218, 0.08), rgba(100, 255, 218, 0.03));
+    background: var(--gray-yellow-green);
     transform: translateY(-6px);
 }
 
@@ -94,9 +96,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(100, 255, 218, 0.1);
-    border-radius: 0.75rem;
-    color: var(--gray-yellow-green);
+    font-size: 2.75rem;
+    color: var(--blue-sky);
     margin-bottom: 1.25rem;
 }
 

@@ -1,5 +1,5 @@
 .skills-section {
-  min-height: 100vh;
+  min-height: auto;
   width: auto;
   height: auto;
   background: var(--dark-bg);

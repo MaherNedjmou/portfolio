@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
-import { FaLinkedinIn } from "react-icons/fa6";
+import { FaLinkedin, FaGithub } from "react-icons/fa6";
+import { IoLogoWhatsapp } from "react-icons/io";
 import { IoMdMail } from "react-icons/io";
 import { MdMyLocation } from "react-icons/md";
 import { FaUser } from "react-icons/fa6";
@@ -20,14 +21,13 @@ const Contact = () => {
     email: '',
     message: ''
   });
-  
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [isInView, setIsInView] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Intersection Observer for animation trigger
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -36,7 +36,7 @@ const Contact = () => {
         }
       },
       {
-        threshold: 0.3, 
+        threshold: 0.3,
         rootMargin: '50px 0px -50px 0px'
       }
     );
@@ -62,54 +62,30 @@ const Contact = () => {
       setTimeout(() => setSubmitStatus('idle'), 3000);
       return;
     }
-    
+
     setIsSubmitting(true);
-    
-    // Simulate form submission
     await new Promise(resolve => setTimeout(resolve, 1500));
-    
     setIsSubmitting(false);
     setSubmitStatus('success');
     setFormData({ name: '', email: '', message: '' });
-    
-    // Reset status after 3 seconds
     setTimeout(() => setSubmitStatus('idle'), 3000);
   };
 
-  const contactMethods = [
-    {
-      icon: FaLinkedinIn,
-      label: 'LINKEDIN',
-      value: 'Maher Nedjmou',
-      href: 'https://linkedin.com',
-      color: 'linkedin-color'
-    },
-    {
-      icon: IoMdMail,
-      label: 'EMAIL',
-      value: 'mahernedjmou@gmail.com',
-      href: 'mailto:hello@example.com',
-      color: 'mail-color'
-    },
-    {
-      icon: MdMyLocation,
-      label: 'LOCATION',
-      value: 'Constantine, Algeria',
-      href: 'https://maps.google.com',
-      color: 'location-color'
-    }
+  const socialLinks = [
+    { icon: FaGithub, href: 'https://github.com/your-username', label: 'GitHub' },
+    { icon: FaLinkedin, href: 'https://linkedin.com/in/your-profile', label: 'LinkedIn' },
+    { icon: IoLogoWhatsapp, href: 'https://wa.me/yourphonenumber', label: 'WhatsApp' },
+    { icon: IoMdMail, href: 'mailto:mahernedjmou@gmail.com', label: 'Email' },
   ];
 
   return (
     <div className="contact-container" ref={containerRef}>
-      {/* Animated Background Elements */}
       <div className="background-elements">
         <div className="bg-element bg-element-1"></div>
         <div className="bg-element bg-element-2"></div>
       </div>
 
       <div className="contact-content">
-        {/* Header Section */}
         <header className="header-section">
           <p className="header-description">
             Have an idea you want to make it alive ?
@@ -120,40 +96,35 @@ const Contact = () => {
         </header>
 
         <div className="content-grid">
-          {/* Left Column - Contact Info */}
+          {/* Left Column - Profile / Location / Socials */}
           <div className={`contact-info-section ${isInView ? 'animate-slide-in-left' : 'slide-out-left'}`}>
-            {/* Profile Section */}
             <div className="profile-section">
               <div className="profile-picture-container">
                 <div className="profile-picture">
-                    <img className="profile-picture-inner" src={contact_img} alt="Profile Picture" />
+                  <img className="profile-picture-inner" src={contact_img} alt="Profile Picture" />
                 </div>
               </div>
-            </div>
 
-            {/* Contact Methods */}
-            <div className="contact-methods">
-              {contactMethods.map((method, index) => (
-                <a
-                  key={index}
-                  href={method.href}
-                  className="contact-method-item"
-                >
-                  <div className={`contact-method-icon ${method.color}`}>
-                    <method.icon size={24} />
-                  </div>
-                  <div className="contact-method-info">
-                    <p className="contact-method-label">
-                      {method.label}
-                    </p>
-                    <p className="contact-method-value">
-                      {method.value}
-                    </p>
-                  </div>
-                </a>
-              ))}
-            </div>
+              <div className="profile-location">
+                <MdMyLocation size={18} />
+                <span>Constantine, Algeria</span>
+              </div>
 
+              <div className="profile-socials">
+                {socialLinks.map((social, index) => (
+                  <a
+                    key={index}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="profile-social-icon"
+                    aria-label={social.label}
+                  >
+                    <social.icon />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Right Column - Contact Form */}
@@ -163,7 +134,6 @@ const Contact = () => {
             </div>
 
             <div ref={formRef} className="contact-form">
-              {/* Name Input */}
               <div className="input-group">
                 <FaUser size={20} className="input-icon" />
                 <input
@@ -177,7 +147,6 @@ const Contact = () => {
                 />
               </div>
 
-              {/* Email Input */}
               <div className="input-group">
                 <IoMdMail size={20} className="input-icon" />
                 <input
@@ -191,7 +160,6 @@ const Contact = () => {
                 />
               </div>
 
-              {/* Message Textarea */}
               <div className="input-group">
                 <FaMessage size={20} className="textarea-icon" />
                 <textarea
@@ -205,7 +173,6 @@ const Contact = () => {
                 />
               </div>
 
-              {/* Submit Button */}
               <button
                 type="button"
                 onClick={handleSubmit}
@@ -235,7 +202,6 @@ const Contact = () => {
               </button>
             </div>
 
-            {/* Success Message */}
             {submitStatus === 'success' && (
               <div className="success-message">
                 Thanks for reaching out! I'll get back to you soon.
