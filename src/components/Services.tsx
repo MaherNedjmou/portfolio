@@ -5,26 +5,29 @@ import { MdAnalytics } from "react-icons/md";
 import { RiRobot2Fill } from "react-icons/ri";
 import { PiChalkboardTeacherFill } from "react-icons/pi";
 
-
 const services = [
     {
         title: 'Web Development',
-        description: 'I design and build responsive websites tailored to your needs, ensuring functionality, user-friendly navigation, and engaging interfaces that support your brand’s identity.',
+        description:
+            'I build modern, scalable web applications. From responsive user interfaces to secure backend APIs, I deliver complete solutions tailored to your business needs.',
         icon: <FaLaptopCode />
     },
     {
         title: 'Data Analysis',
-        description: 'I collect, clean, and analyze data to uncover valuable insights, create visual reports, and support decision-making through evidence-based recommendations.',
+        description:
+            'I transform raw data into meaningful insights, helping businesses and researchers make informed decisions.',
         icon: <MdAnalytics />
     },
     {
-        title: 'Automation & Scripting',
-        description: 'I develop automation tools and scripts to streamline workflows, reduce repetitive tasks, and enhance productivity with efficient, custom-built solutions.',
+        title: 'AI  Solutions',
+        description:
+            'I develop AI-powered applications to automate workflows, extract insights, and solve real-world problems.',
         icon: <RiRobot2Fill />
     },
     {
-        title: 'Teaching',
-        description: 'I provide personalized coaching and training programs, simplifying complex concepts and helping learners gain practical skills in programming, data, and technology.',
+        title: 'Technical Training',
+        description:
+            'I teach programming, web development, Python, and modern frameworks through practical, project-based sessions that help students build real-world skills.',
         icon: <PiChalkboardTeacherFill />
     },
 ]
