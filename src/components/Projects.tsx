@@ -115,23 +115,22 @@ const Projects = () => {
     },
     {
       id: 4,
-      title: "Apex Performance : Gym Management & Workout Tracker",
-      description: " A comprehensive gym management system that allows owners to manage their gym and members, and provides trainers with a workout & diet planner for their clients.",
-      image: "/api/placeholder/600/400",
+      title: "Play To Speak : Language Learning Platform For Kids",
+      description: " ",
+      image: "https://res.cloudinary.com/dxostkajd/image/upload/v1785621216/video_play2speak_xjwoni.png",
       images: [
-        "/api/placeholder/600/400",
-        "/api/placeholder/600/400",
-        "/api/placeholder/600/400",
-        "/api/placeholder/600/400"
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1785617739/Capture_d_%C3%A9cran_2026-08-01_214747_j13k10.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1785617717/Capture_d_%C3%A9cran_2026-08-01_214807_m8jyjt.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1785617716/Capture_d_%C3%A9cran_2026-08-01_214827_xkcpo5.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1785617723/Capture_d_%C3%A9cran_2026-08-01_214835_i3r7vl.png",
+        "https://res.cloudinary.com/dxostkajd/image/upload/v1785617718/Capture_d_%C3%A9cran_2026-08-01_214850_cwoekq.png"
       ],
-      tags: ["Gym", "Workout", "Diet", "Management"],
+      tags: ["E-learning", "Orthophony"],
       technologies: [
-        { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
-        { name: "MUI", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/materialui/materialui-original.svg" },
-        { name: "Express", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" },
-        { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
-        { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
-        { name: "Redis", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" },
+        { name: "Next.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" },
+        { name: "Tailwind CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+        { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
+        { name: "Firebase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg" },
       ]
     },
   ];
