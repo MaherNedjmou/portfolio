@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import gsap from 'gsap'
 import scrollTrigger from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -9,6 +10,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Services from './components/Services'
 import Projects from './components/Projects'
+import ProjectsPage from './pages/ProjectsPage'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -25,17 +27,16 @@ gsap.ticker.lagSmoothing(0);
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
+  const location = useLocation()
   
   const handleLoadingComplete = () => {
     setIsLoading(false)
   }
   
   const handleNavigation = (section: string) => {
-    console.log(`Navigate to: ${section}`);
-    
-    const sectionId = section.toLowerCase();
-    
-    const element = document.getElementById(sectionId);
+    const normalizedSection = section.toLowerCase();
+
+    const element = document.getElementById(normalizedSection);
     if (element) {
       element.scrollIntoView({ 
         behavior: 'smooth',
@@ -51,33 +52,40 @@ function App() {
       <ScrollProgress />
       <Navbar onNavigate={handleNavigation} />
 
-      <div id="home">
-        <Hero />
-      </div>
+      <Routes>
+        <Route path="/" element={(
+          <>
+            <div id="home">
+              <Hero />
+            </div>
 
-      <div id="about">
-        <About />
-      </div>
+            <div id="about">
+              <About />
+            </div>
 
-      <div id="services">
-        <Services />
-      </div>
+            <div id="services">
+              <Services />
+            </div>
 
-      <div id="projects">
-        <Projects />
-      </div>
+            <div id="projects">
+              <Projects />
+            </div>
 
-      <div id="skills">
-        <Skills />
-      </div>
+            <div id="skills">
+              <Skills />
+            </div>
 
-      <div id="contact">
-        <Contact />
-      </div>
+            <div id="contact">
+              <Contact />
+            </div>
 
-      <Footer />
+            <Footer />
+          </>
+        )} />
+        <Route path="/projects" element={<ProjectsPage />} />
+      </Routes>
 
-
+      {location.pathname === '/projects' && <Footer />}
     </>
   )
 }

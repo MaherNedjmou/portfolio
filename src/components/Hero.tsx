@@ -255,7 +255,7 @@ const Hero = () => {
                 <h1>
                     Web Developer <br/>
                     Data Scientist <br/>
-                    & Designer
+                    & AI Engineer
                 </h1>
             </div>
         </section>

@@ -1,0 +1,165 @@
+.projects-page-section {
+  min-height: 100vh;
+  padding-top: 7rem;
+}
+
+.projects-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  color: var(--light-azure);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--blue-sky);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--blue-sky);
+}
+
+.project-card-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  min-height: 220px;
+  cursor: pointer;
+}
+
+.project-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, filter 0.3s ease;
+}
+
+.project-card-image:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.7);
+}
+
+.project-card-number {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--blue-sky);
+  color: white;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.project-card-tags {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  z-index: 2;
+}
+
+.project-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.project-card-content .project-label,
+.project-card-content .project-title,
+.project-card-content .project-description,
+.project-card-content .project-technologies {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.project-card-content .project-title {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.project-card-content .project-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.project-card .tech-icon {
+  opacity: 1 !important;
+  transform: none !important;
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--blue-sky);
+  border-radius: 10px;
+}
+
+.project-card .tech-icon img {
+  width: 24px;
+  height: 24px;
+  filter: none;
+}
+
+.project-card .tag-overlay {
+  transform: none !important;
+  transition: none;
+}
+
+.project-card .tag-overlay:hover {
+  transform: none !important;
+  box-shadow: none;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    padding: 0.85rem;
+  }
+}
