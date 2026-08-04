@@ -29,7 +29,7 @@ export const projectsData: Project[] = [
         'https://res.cloudinary.com/dxostkajd/image/upload/v1755368686/quiz-invaders_w18p0r.png',
         'https://res.cloudinary.com/dxostkajd/image/upload/v1755368685/add-course_xblrko.png'
         ],
-        tags: ['E-learning', 'Gamification', 'Computer Science'],
+        tags: ['E-learning', 'Gamification', 'Education'],
         technologies: [
         { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
         { name: 'CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
@@ -91,7 +91,7 @@ export const projectsData: Project[] = [
     {
         id: 4,
         title: 'Play To Speak : Language Learning Platform For Kids',
-        description: ' ',
+        description: 'A fun and interactive language learning platform designed for children to improve their hearing and speaking skills with games.',
         image:
         'https://res.cloudinary.com/dxostkajd/image/upload/v1785621216/video_play2speak_xjwoni.png',
         images: [
@@ -101,49 +101,117 @@ export const projectsData: Project[] = [
         'https://res.cloudinary.com/dxostkajd/image/upload/v1785617723/Capture_d_%C3%A9cran_2026-08-01_214835_i3r7vl.png',
         'https://res.cloudinary.com/dxostkajd/image/upload/v1785617718/Capture_d_%C3%A9cran_2026-08-01_214850_cwoekq.png'
         ],
-        tags: ['E-learning', 'Orthophony'],
+        tags: ['Prototype', 'E-learning', 'Orthophony'],
         technologies: [
         { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg' },
         { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
         { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
-        { name: 'Supabase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg' }
         ]
     }, 
     {
         id: 5,
-        title: 'Portfolio Website',
-        description: ' ',
-        image: '',
+        title: 'Coso-Assess: Internal Control System For Companies',
+        description: 'An internal control system designed for companies to manage and monitor their control processes.',
+        image: 'https://res.cloudinary.com/dxostkajd/image/upload/coso-assess-logo.png',
         images: [
+        'https://res.cloudinary.com/dxostkajd/image/upload/coso-1.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/coso-2.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/coso-3.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/coso-4.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/coso-5.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/coso-6.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/coso-7.png',
         ],
-        tags: ['Portfolio', 'Web Development'],
-        technologies: []
+        tags: ['Prototype', 'Assessment', 'Security'],
+        technologies: [
+        { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg' },
+        { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
+        { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
+        { name: 'Zustand', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/zustand/zustand-original.svg' },
+        { name: 'Supabase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg' }
+        ]
     },
     {
         id: 6,
-        title: 'Portfolio Website',
-        description: ' ',
-        image: '',
-        images: [],
-        tags: ['Portfolio', 'Web Development'],
-        technologies: []
+        title: 'Tassadaq : Charity Platform',
+        description: 'A charity platform that connects donors with charitable organizations',
+        image: 'https://res.cloudinary.com/dxostkajd/image/upload/tassadaq-logo.jpg',
+        images: [
+        'https://res.cloudinary.com/dxostkajd/image/upload/v1785871856/tassadaq-1.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/tassadaq-2.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/tassadaq-3.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/tassadaq-4.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/tassadaq-5.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/tassadaq-6.png',
+        ],
+        tags: ['Prototype', 'Charity', 'Donations'],
+        technologies: [
+        { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg' },
+        { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
+        { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
+        ]
+
     },
     {
         id: 7,
-        title: 'Portfolio Website',
-        description: ' ',
-        image: '',
-        images: [],
-        tags: ['Portfolio', 'Web Development'],
-        technologies: []
+        title: 'EduSense : AI-Based Automated Assessment and Feedback System for Teachers',
+        description: 'An AI-powered platform that automates the assessment and feedback process for teachers, providing insights and analytics to improve student learning outcomes.',
+        image: 'https://res.cloudinary.com/dxostkajd/image/upload/edusense-logo.jpg',
+        images: [
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-1.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-2.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-3.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-4.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-5.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-6.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-7.png',
+        ],
+        tags: ['AI', 'Education', 'Assessment'],
+        technologies: [
+        { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg' },
+        { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
+        { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
+        { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
+        { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
+        { name: 'Express', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg' },
+        { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg' },
+        { name: 'Redis', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg' }
+        ]
     },
     {
         id: 8,
-        title: 'Portfolio Website',
-        description: ' ',
-        image: '',
-        images: [],
-        tags: ['Portfolio', 'Web Development'],
-        technologies: []
+        title: 'Dinariflow: A Smart Finance Companion',
+        description: 'A smart finance companion that helps users manage their finances and track expenses.',
+        image: 'https://res.cloudinary.com/dxostkajd/image/upload/dinariflow-logo.jpg',
+        images: [
+        'https://res.cloudinary.com/dxostkajd/image/upload/dinariflow-1.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/dinariflow-2.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/dinariflow-3.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/dinariflow-4.png',
+        ],
+        tags: ['Prototype', 'Finance', 'Assistant'],
+        technologies: [
+        { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg' },
+        { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
+        { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
+        { name: 'Zustand', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/zustand/zustand-original.svg' }
+        ]
+    },
+    {
+        id: 9,
+        title: 'SoShop: E-commerce Template',
+        description: 'A modern e-commerce template built with React and Vanilla CSS.',
+        image: 'https://res.cloudinary.com/dxostkajd/image/upload/soshop-logo.jpg',
+        images: [
+        'https://res.cloudinary.com/dxostkajd/image/upload/v1785883404/soshop-1.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/soshop-2.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/soshop-3.png',
+        ],
+        tags: ['Template', 'E-commerce'],
+        technologies: [
+        { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
+        { name: 'CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
+        { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' }
+        ]
     },
 ];
