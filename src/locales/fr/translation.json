@@ -1,0 +1,122 @@
+{
+  "navbar": {
+    "home": "ACCUEIL",
+    "about": "À PROPOS",
+    "services": "SERVICES",
+    "projects": "PROJETS",
+    "skills": "COMPÉTENCES",
+    "contact": "CONTACT",
+    "language": "Langue"
+  },
+  "hero": {
+    "scroll": "Faire défiler",
+    "webDeveloper": "Développeur Web",
+    "dataScientist": "Data Scientist",
+    "aiEngineer": "Ingénieur IA"
+  },
+  "about": {
+    "hello": "SALUT",
+    "title": "JE SUIS MAHER",
+    "description": "Développeur web full-stack avec une forte orientation frontend. Je suis également Data Scientist et ingénieur IA. J'aime créer des applications web propres et interactives, et quand je ne fais pas cela, je forme probablement des modèles d'IA.",
+    "stats": {
+      "experience": "Années d'expérience",
+      "projects": "Projets",
+      "clients": "Clients satisfaits"
+    },
+    "quote": "Je construis des choses qui fonctionnent et fonctionnent bien",
+    "downloadCV": "Télécharger CV"
+  },
+  "services": {
+    "headerTitle": "Mes Services",
+    "headerSubtitle": "CE QUE JE FAIS",
+    "webDevelopment": {
+      "title": "Développement Web",
+      "description": "Je construis des applications web modernes et évolutives. Des interfaces utilisateur réactives aux API backend sécurisées, je livre des solutions complètes adaptées à vos besoins."
+    },
+    "dataAnalysis": {
+      "title": "Analyse de Données",
+      "description": "Je transforme les données brutes en informations significatives, aidant les entreprises et les chercheurs à prendre des décisions éclairées."
+    },
+    "aiSolutions": {
+      "title": "Solutions IA",
+      "description": "Je développe des applications alimentées par l'IA pour automatiser les flux de travail, extraire des informations et résoudre des problèmes réels."
+    },
+    "technicalTraining": {
+      "title": "Formation Technique",
+      "description": "J'enseigne la programmation, le développement web, Python et les frameworks modernes à travers des sessions pratiques basées sur des projets."
+    }
+  },
+  "projects": {
+    "sectionTitle": "Mes Projets",
+    "sectionDescription": "Voici quelques projets sur lesquels j'ai travaillé",
+    "projectLabel": "PROJET",
+    "view": "Voir",
+    "viewAll": "Autres projets",
+    "recentProjects": "Projets récents",
+    "recentProjectsDescription": "Voici quelques-uns de mes projets récents.",
+    "backToHome": "Retour à l'accueil",
+    "data": {
+      "1": {
+        "title": "Nebulearn : plateforme d'e-learning ludique",
+        "description": "Plateforme d'e-learning innovante pour les étudiants et enseignants en informatique en Algérie, combinant gamification et expérience d'apprentissage interactive. Elle propose des cours, des jeux et un tableau de bord statistique."
+      },
+      "2": {
+        "title": "EduSense : système d'évaluation et de feedback automatisé basé sur l'IA pour enseignants",
+        "description": "Plateforme alimentée par l'IA qui automatise le processus d'évaluation et de feedback pour les enseignants, fournissant des insights et des analyses pour améliorer les résultats des étudiants."
+      },
+      "3": {
+        "title": "LBoulot : plateforme de mise en relation emploi",
+        "description": "Site conçu pour aider les demandeurs d'emploi et les employeurs à se connecter efficacement. Il propose des offres d'emploi, le suivi des candidatures et un système de chat pour la communication directe."
+      },
+      "4": {
+        "title": "SoShop : modèle e-commerce",
+        "description": "Modèle e-commerce moderne construit avec React et du CSS vanille."
+      },
+      "5": {
+        "title": "Play To Speak : plateforme d'apprentissage des langues pour enfants",
+        "description": "Plateforme d'apprentissage ludique et interactive conçue pour aider les enfants à améliorer leur compréhension et leur expression orale grâce à des jeux."
+      },
+      "6": {
+        "title": "Coso-Assess : système de contrôle interne pour entreprises",
+        "description": "Système de contrôle interne conçu pour aider les entreprises à gérer et surveiller leurs processus de contrôle."
+      },
+      "7": {
+        "title": "Tassadaq : plateforme caritative",
+        "description": "Plateforme caritative qui met en relation les donateurs avec des organisations caritatives."
+      },
+      "8": {
+        "title": "The Golden Spoon : site web de restaurant",
+        "description": "Site web de restaurant élégant et responsive avec menu, système de réservation et carte de localisation."
+      },
+      "9": {
+        "title": "Dinariflow : compagnon financier intelligent",
+        "description": "Compagnon financier intelligent qui aide les utilisateurs à gérer leurs finances et suivre leurs dépenses."
+      }
+    }
+  },
+  "skills": {
+    "headingTitle": "Mes Compétences",
+    "headingDescription": "Technologies avec lesquelles je travaille"
+  },
+  "contact": {
+    "question": "Vous avez une idée que vous voulez concrétiser ?",
+    "title": "Contactez Maher",
+    "location": "Constantine, Algérie",
+    "sendMessage": "Envoyer un message",
+    "sending": "Envoi...",
+    "messageSent": "Message envoyé !",
+    "successMessage": "Merci de m'avoir contacté ! Je reviendrai vers vous bientôt.",
+    "placeholder": {
+      "name": "Votre nom",
+      "email": "votre.email@exemple.com",
+      "message": "Parlez-moi de votre projet..."
+    },
+    "send": "Envoyer",
+    "closeModal": "Fermer la fenêtre",
+    "previousImage": "Image précédente",
+    "nextImage": "Image suivante"
+  },
+  "footer": {
+    "copyright": "© {{year}} - Fait par moi"
+  }
+}

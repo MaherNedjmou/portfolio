@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FaLinkedin, FaGithub } from "react-icons/fa6";
 import { IoLogoWhatsapp } from "react-icons/io";
 import { IoMdMail } from "react-icons/io";
@@ -16,6 +17,7 @@ interface FormData {
 }
 
 const Contact = () => {
+  const { t } = useTranslation()
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -88,10 +90,10 @@ const Contact = () => {
       <div className="contact-content">
         <header className="header-section">
           <p className="header-description">
-            Have an idea you want to make it alive ?
+            {t('contact.question')}
           </p>
           <div className="title-container">
-            <h2 className="contact-title">Better Call Maher</h2>
+            <h2 className="contact-title">{t('contact.title')}</h2>
           </div>
         </header>
 
@@ -107,7 +109,7 @@ const Contact = () => {
 
               <div className="profile-location">
                 <MdMyLocation size={18} />
-                <span>Constantine, Algeria</span>
+                <span>{t('contact.location')}</span>
               </div>
 
               <div className="profile-socials">
@@ -130,7 +132,7 @@ const Contact = () => {
           {/* Right Column - Contact Form */}
           <div className={`form-section ${isInView ? 'animate-slide-in-right' : 'slide-out-right'}`}>
             <div className="form-header">
-              <h2 className="form-title">Send a Message</h2>
+              <h2 className="form-title">{t('contact.sendMessage')}</h2>
             </div>
 
             <div ref={formRef} className="contact-form">
@@ -141,7 +143,7 @@ const Contact = () => {
                   name="name"
                   value={formData.name}
                   onChange={handleInputChange}
-                  placeholder="Your Name"
+                  placeholder={t('contact.placeholder.name')}
                   className="form-input"
                   required
                 />
@@ -154,7 +156,7 @@ const Contact = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleInputChange}
-                  placeholder="your.email@example.com"
+                  placeholder={t('contact.placeholder.email')}
                   className="form-input"
                   required
                 />
@@ -166,7 +168,7 @@ const Contact = () => {
                   name="message"
                   value={formData.message}
                   onChange={handleInputChange}
-                  placeholder="Tell me about your project..."
+                  placeholder={t('contact.placeholder.message')}
                   rows={6}
                   className="form-textarea"
                   required
@@ -184,19 +186,19 @@ const Contact = () => {
                 {isSubmitting ? (
                   <>
                     <div className="loading-spinner"></div>
-                    <span>Sending...</span>
+                    <span>{t('contact.sending')}</span>
                   </>
                 ) : submitStatus === 'success' ? (
                   <>
                     <div className="success-indicator">
                       <div className="success-dot"></div>
                     </div>
-                    <span>Message Sent!</span>
+                    <span>{t('contact.messageSent')}</span>
                   </>
                 ) : (
                   <>
                     <IoSend size={20} />
-                    <span>Send Message</span>
+                    <span>{t('contact.sendMessage')}</span>
                   </>
                 )}
               </button>
@@ -204,7 +206,7 @@ const Contact = () => {
 
             {submitStatus === 'success' && (
               <div className="success-message">
-                Thanks for reaching out! I'll get back to you soon.
+                {t('contact.successMessage')}
               </div>
             )}
           </div>

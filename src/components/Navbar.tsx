@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next'
 import { IoMenuOutline, IoCloseOutline } from "react-icons/io5";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { IoLogoWhatsapp } from "react-icons/io";
@@ -20,17 +21,22 @@ const languages = [
 ];
 
 const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
+  const { t, i18n } = useTranslation()
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
-  const [currentLang, setCurrentLang] = useState('en');
+  const [currentLang, setCurrentLang] = useState(i18n.language || 'en');
+
+  useEffect(() => {
+    setCurrentLang(i18n.language || 'en')
+  }, [i18n.language])
 
   const menuItems = [
-    'HOME',
-    'ABOUT',
-    'SERVICES',
-    'PROJECTS',
-    'SKILLS',
-    'CONTACT',
+    { id: 'home', label: t('navbar.home') },
+    { id: 'about', label: t('navbar.about') },
+    { id: 'services', label: t('navbar.services') },
+    { id: 'projects', label: t('navbar.projects') },
+    { id: 'skills', label: t('navbar.skills') },
+    { id: 'contact', label: t('navbar.contact') },
   ];
 
   const toggleMenu = () => {
@@ -48,7 +54,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
   const handleLangSelect = (code: string) => {
     setCurrentLang(code);
     setIsLangOpen(false);
-    // TODO: hook this into your i18n logic
+    i18n.changeLanguage(code)
   };
 
   return (
@@ -65,13 +71,13 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
         <div className={`menu-panel ${isMenuOpen ? 'menu-panel--open' : ''}`}>
           <div className="menu-content">
             <div className="menu-items">
-              {menuItems.map((item, index) => (
+              {menuItems.map((item) => (
                 <div
-                  key={index}
+                  key={item.id}
                   className="menu-item"
-                  onClick={() => handleItemClick(item)}
+                  onClick={() => handleItemClick(item.id)}
                 >
-                  {item}
+                  {item.label}
                 </div>
               ))}
             </div>

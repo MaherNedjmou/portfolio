@@ -1,5 +1,6 @@
 import "../styles/skills.css";
 import { useRef, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const skills_frontend = [
   { name: "HTML", class: "devicon-html5-plain colored" },
@@ -41,6 +42,7 @@ const allSkills = [
 ];
 
 const Skills = () => {
+  const { t } = useTranslation()
   const sectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const [animatedCards, setAnimatedCards] = useState<Set<string>>(new Set());
@@ -80,10 +82,10 @@ const Skills = () => {
       <div className="skills-content">
         <div className={`skills-header ${isVisible ? 'skills-header-animate' : ''}`}>
             <h2 className="skills-heading-title">
-                My Skills
+                {t('skills.headingTitle')}
             </h2>
             <p className="skills-heading-description">
-                Technologies I'm working with
+                {t('skills.headingDescription')}
             </p>
         </div>
 

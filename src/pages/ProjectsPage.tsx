@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next'
 import { ArrowLeft, EyeIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { projectsData } from '../data/projects';
@@ -7,6 +8,7 @@ import '../styles/projects.css';
 import '../styles/projectsPage.css';
 
 const ProjectsPage = () => {
+  const { t } = useTranslation()
   const [selectedProject, setSelectedProject] = useState<(typeof projectsData)[number] | null>(null);
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
 
@@ -15,6 +17,10 @@ const ProjectsPage = () => {
   }, []);
 
   const featuredProjects = useMemo(() => projectsData, []);
+  const translateProjectTitle = (project: typeof projectsData[number]) =>
+    t(`projects.data.${project.id}.title`, { defaultValue: project.title })
+  const translateProjectDescription = (project: typeof projectsData[number]) =>
+    t(`projects.data.${project.id}.description`, { defaultValue: project.description })
 
   return (
     <>
@@ -23,12 +29,12 @@ const ProjectsPage = () => {
           <div className="projects-page-header">
             <Link to="/" className="back-link">
               <ArrowLeft size={18} />
-              Back to home
+              {t('projects.backToHome')}
             </Link>
             <div className="section-header header-animate">
-              <h2 className="section-title">All Projects</h2>
+              <h2 className="section-title">{t('projects.recentProjects')}</h2>
               <p className="section-description">
-                A curated collection of products, websites, and digital experiences I’ve built.
+                {t('projects.recentProjectsDescription')}
               </p>
             </div>
           </div>
@@ -45,12 +51,12 @@ const ProjectsPage = () => {
                   {hoveredProject === project.id && (
                     <div className="project-hover">
                       <button className="btn-primary">
-                        <EyeIcon /> View
+                        <EyeIcon /> {t('projects.view')}
                       </button>
                     </div>
                   )}
 
-                  <img src={project.image} alt={project.title} />
+                  <img src={project.image} alt={translateProjectTitle(project)} />
 
                   <div className="project-card-number">
                     {String(project.id).padStart(2, '0')}
@@ -66,9 +72,9 @@ const ProjectsPage = () => {
                 </div>
 
                 <div className="project-card-content">
-                  <span className="project-label">PROJECT {String(project.id).padStart(2, '0')}</span>
-                  <h3 className="project-title">{project.title}</h3>
-                  <p className="project-description">{project.description}</p>
+                  <span className="project-label">{t('projects.projectLabel')} {String(project.id).padStart(2, '0')}</span>
+                  <h3 className="project-title">{translateProjectTitle(project)}</h3>
+                  <p className="project-description">{translateProjectDescription(project)}</p>
 
                   <div className="project-technologies">
                     {project.technologies.map((tech, techIndex) => (

@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import '../styles/about.css'
 import { FaFileDownload } from "react-icons/fa";
 
-const stats = [
-    { value: 4, suffix: '+', label: 'Years Experience' },
-    { value: 10, suffix: '+', label: 'Projects' },
-    { value: 15, suffix: '+', label: 'Satisfied Clients' },
-]
-
 const About = () => {
+  const { t } = useTranslation()
+  const stats = [
+    { value: 4, suffix: '+', label: t('about.stats.experience') },
+    { value: 10, suffix: '+', label: t('about.stats.projects') },
+    { value: 15, suffix: '+', label: t('about.stats.clients') },
+  ]
     const sectionRef = useRef(null)
     const contentRef = useRef(null)
     const statsRef = useRef(null)
@@ -70,13 +71,10 @@ const About = () => {
             <div className="about-radius">
                 <div className='about-container'>
                     <div className="about-content" ref={contentRef}>
-                        <h3 className="about-subtitle">HELLO</h3>
-                        <h1 className="about-title">I'M MAHER</h1>
+                        <h3 className="about-subtitle">{t('about.hello')}</h3>
+                        <h1 className="about-title">{t('about.title')}</h1>
                         <p className="about-description">
-                            A full-stack web developer with a strong frontend orientation.
-                            I’m also a Data Scientist & AI engineer.
-                            I love building clean and interactive web apps, and when I’m not doing that, I’m probably training AI models.
-                            So yeah … that’s me.
+                            {t('about.description')}
                         </p>
 
                         <div className="about-stats" ref={statsRef}>
@@ -88,7 +86,7 @@ const About = () => {
                             ))}
                         </div>
                         <p className="about-quote">
-                            "I build things that work, and work well"
+                            "{t('about.quote')}"
                         </p>
 
                         <a
@@ -96,7 +94,7 @@ const About = () => {
                             download
                             className="about-cv-btn"
                         >
-                            Download CV
+                            {t('about.downloadCV')}
                             <FaFileDownload />
                         </a>
                     </div>

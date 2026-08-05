@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import logo from '../assets/logo.png'
 import bg from '../assets/maher_hero - Copy.jpg'
 import maher from '../assets/maher_hero - Copy.png'
@@ -9,6 +10,7 @@ import "../styles/hero.css"
 
 
 const Hero = () => {
+    const { t } = useTranslation()
     const initialized = useRef(false);
     
     // Use useLayoutEffect to set initial styles before paint
@@ -253,9 +255,9 @@ const Hero = () => {
             <div className="logo-container"></div>
             <div className="overlay-copy">
                 <h1>
-                    Web Developer <br/>
-                    Data Scientist <br/>
-                    & AI Engineer
+                    {t('hero.webDeveloper')} <br/>
+                    {t('hero.dataScientist')} <br/>
+                    & {t('hero.aiEngineer')}
                 </h1>
             </div>
         </section>

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { EyeIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import '../styles/projects.css';
@@ -32,6 +33,10 @@ const Projects = () => {
   };
 
   const projects: Project[] = projectsData.slice(0, 4);
+  const translateProjectTitle = (project: Project) =>
+    t(`projects.data.${project.id}.title`, { defaultValue: project.title })
+  const translateProjectDescription = (project: Project) =>
+    t(`projects.data.${project.id}.description`, { defaultValue: project.description })
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -77,6 +82,8 @@ const Projects = () => {
     return () => observer.disconnect();
   }, []);
 
+  const { t } = useTranslation()
+
   return (
     <>
       <section className="projects-section">
@@ -87,10 +94,10 @@ const Projects = () => {
             className={`section-header ${headerVisible ? 'header-animate' : ''}`}
           >
             <h2 className="section-title">
-              My Projects
+              {t('projects.sectionTitle')}
             </h2>
             <p className="section-description">
-              Here are some of the projects I've worked on
+              {t('projects.sectionDescription')}
             </p>
           </div>
 
@@ -118,14 +125,14 @@ const Projects = () => {
                       {hoveredProject === project.id && (
                         <div className="project-hover">
                           <button className="btn-primary">
-                            <EyeIcon /> View
+                            <EyeIcon /> {t('projects.view')}
                           </button>
                         </div>
                       )}
 
                       <img
                         src={project.image}
-                        alt={project.title}
+                        alt={translateProjectTitle(project)}
                         className="project-image"
                       />
 
@@ -153,10 +160,10 @@ const Projects = () => {
                 {/* Project Content */}
                 <div className="project-content">
                   <span className="project-label">
-                    PROJECT {String(project.id).padStart(2, '0')}
+                    {t('projects.projectLabel')} {String(project.id).padStart(2, '0')}
                   </span>
-                  <h3 className="project-title">{project.title}</h3>
-                  <p className="project-description">{project.description}</p>
+                  <h3 className="project-title">{translateProjectTitle(project)}</h3>
+                  <p className="project-description">{translateProjectDescription(project)}</p>
 
                   {/* Technologies */}
                   <div className="project-technologies">
@@ -185,7 +192,7 @@ const Projects = () => {
 
           {/* View All Projects Button */}
           <div className="view-all-container">
-            <Link to="/projects" className="btn-outline">Other Projects</Link>
+            <Link to="/projects" className="btn-outline">{t('projects.viewAll')}</Link>
           </div>
         </div>
       </section>

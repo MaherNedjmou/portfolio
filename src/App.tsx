@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 import scrollTrigger from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -28,7 +29,13 @@ gsap.ticker.lagSmoothing(0);
 function App() {
   const [isLoading, setIsLoading] = useState(true)
   const location = useLocation()
-  
+  const { i18n } = useTranslation()
+
+  useEffect(() => {
+    const currentLang = i18n.language || 'en'
+    document.documentElement.lang = currentLang
+  }, [i18n.language])
+
   const handleLoadingComplete = () => {
     setIsLoading(false)
   }

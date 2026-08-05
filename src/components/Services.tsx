@@ -1,38 +1,35 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import '../styles/services.css'
 import { FaLaptopCode } from "react-icons/fa6";
 import { MdAnalytics } from "react-icons/md";
 import { RiRobot2Fill } from "react-icons/ri";
 import { PiChalkboardTeacherFill } from "react-icons/pi";
 
-const services = [
-    {
-        title: 'Web Development',
-        description:
-            'I build modern, scalable web applications. From responsive user interfaces to secure backend APIs, I deliver complete solutions tailored to your business needs.',
-        icon: <FaLaptopCode />
-    },
-    {
-        title: 'Data Analysis',
-        description:
-            'I transform raw data into meaningful insights, helping businesses and researchers make informed decisions.',
-        icon: <MdAnalytics />
-    },
-    {
-        title: 'AI  Solutions',
-        description:
-            'I develop AI-powered applications to automate workflows, extract insights, and solve real-world problems.',
-        icon: <RiRobot2Fill />
-    },
-    {
-        title: 'Technical Training',
-        description:
-            'I teach programming, web development, Python, and modern frameworks through practical, project-based sessions that help students build real-world skills.',
-        icon: <PiChalkboardTeacherFill />
-    },
-]
-
 const Services = () => {
+  const { t } = useTranslation()
+  const services = [
+    {
+      title: t('services.webDevelopment.title'),
+      description: t('services.webDevelopment.description'),
+      icon: <FaLaptopCode />
+    },
+    {
+      title: t('services.dataAnalysis.title'),
+      description: t('services.dataAnalysis.description'),
+      icon: <MdAnalytics />
+    },
+    {
+      title: t('services.aiSolutions.title'),
+      description: t('services.aiSolutions.description'),
+      icon: <RiRobot2Fill />
+    },
+    {
+      title: t('services.technicalTraining.title'),
+      description: t('services.technicalTraining.description'),
+      icon: <PiChalkboardTeacherFill />
+    },
+  ]
     const headerRef = useRef(null)
     const gridRef = useRef(null)
     const [headerVisible, setHeaderVisible] = useState(false)
@@ -65,9 +62,9 @@ const Services = () => {
                     className={`services-header ${headerVisible ? 'services-header-animate' : ''}`}
                 >
                     <h2 className="services-title">
-                        My Services
+                        {t('services.headerTitle')}
                     </h2>
-                    <p className="services-subtitle">WHAT I DO</p>
+                    <p className="services-subtitle">{t('services.headerSubtitle')}</p>
                 </div>
 
                 <div

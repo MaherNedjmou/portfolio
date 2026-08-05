@@ -1,0 +1,122 @@
+{
+  "navbar": {
+    "home": "HOME",
+    "about": "ABOUT",
+    "services": "SERVICES",
+    "projects": "PROJECTS",
+    "skills": "SKILLS",
+    "contact": "CONTACT",
+    "language": "Language"
+  },
+  "hero": {
+    "scroll": "Scroll",
+    "webDeveloper": "Web Developer",
+    "dataScientist": "Data Scientist",
+    "aiEngineer": "AI Engineer"
+  },
+  "about": {
+    "hello": "HELLO",
+    "title": "I'M MAHER",
+    "description": "A full-stack web developer with a strong frontend orientation. I’m also a Data Scientist & AI engineer. I love building clean and interactive web apps, and when I’m not doing that, I’m probably training AI models. So yeah … that’s me.",
+    "stats": {
+      "experience": "Years Experience",
+      "projects": "Projects",
+      "clients": "Satisfied Clients"
+    },
+    "quote": "I build things that work, and work well",
+    "downloadCV": "Download CV"
+  },
+  "services": {
+    "headerTitle": "My Services",
+    "headerSubtitle": "WHAT I DO",
+    "webDevelopment": {
+      "title": "Web Development",
+      "description": "I build modern, scalable web applications. From responsive user interfaces to secure backend APIs, I deliver complete solutions tailored to your business needs."
+    },
+    "dataAnalysis": {
+      "title": "Data Analysis",
+      "description": "I transform raw data into meaningful insights, helping businesses and researchers make informed decisions."
+    },
+    "aiSolutions": {
+      "title": "AI Solutions",
+      "description": "I develop AI-powered applications to automate workflows, extract insights, and solve real-world problems."
+    },
+    "technicalTraining": {
+      "title": "Technical Training",
+      "description": "I teach programming, web development, Python, and modern frameworks through practical, project-based sessions that help students build real-world skills."
+    }
+  },
+  "projects": {
+    "sectionTitle": "My Projects",
+    "sectionDescription": "Here are some of the projects I’ve worked on",
+    "projectLabel": "PROJECT",
+    "view": "View",
+    "viewAll": "Other Projects",
+    "recentProjects": "Recent Projects",
+    "recentProjectsDescription": "Here are some of my recent projects.",
+    "backToHome": "Back to home",
+    "data": {
+      "1": {
+        "title": "Nebulearn : Gamified E-learning Platform",
+        "description": "Innovative e-learning platform for Algerian CS students & teachers that combines gamification with interactive learning experiences. Features include courses, games, and a statistics dashboard."
+      },
+      "2": {
+        "title": "EduSense : AI-Based Automated Assessment and Feedback System for Teachers",
+        "description": "An AI-powered platform that automates the assessment and feedback process for teachers, providing insights and analytics to improve student learning outcomes."
+      },
+      "3": {
+        "title": "LBoulot : Job Matching Platform",
+        "description": "A website designed to help job seekers & employers connect efficiently. Features include job listings, application tracking, and a chat system for direct communication."
+      },
+      "4": {
+        "title": "SoShop: E-commerce Template",
+        "description": "A modern e-commerce template built with React and Vanilla CSS."
+      },
+      "5": {
+        "title": "Play To Speak : Language Learning Platform For Kids",
+        "description": "A fun and interactive language learning platform designed for children to improve their hearing and speaking skills with games."
+      },
+      "6": {
+        "title": "Coso-Assess: Internal Control System For Companies",
+        "description": "An internal control system designed for companies to manage and monitor their control processes."
+      },
+      "7": {
+        "title": "Tassadaq : Charity Platform",
+        "description": "A charity platform that connects donors with charitable organizations."
+      },
+      "8": {
+        "title": "The Golden Spoon : Restaurant Website",
+        "description": "A fancy and responsive restaurant website featuring a menu, reservation system, and location map."
+      },
+      "9": {
+        "title": "Dinariflow: A Smart Finance Companion",
+        "description": "A smart finance companion that helps users manage their finances and track expenses."
+      }
+    }
+  },
+  "skills": {
+    "headingTitle": "My Skills",
+    "headingDescription": "Technologies I'm working with"
+  },
+  "contact": {
+    "question": "Have an idea you want to make it alive?",
+    "title": "Better Call Maher",
+    "location": "Constantine, Algeria",
+    "sendMessage": "Send Message",
+    "sending": "Sending...",
+    "messageSent": "Message Sent!",
+    "successMessage": "Thanks for reaching out! I'll get back to you soon.",
+    "placeholder": {
+      "name": "Your Name",
+      "email": "your.email@example.com",
+      "message": "Tell me about your project..."
+    },
+    "send": "Send",
+    "closeModal": "Close modal",
+    "previousImage": "Previous image",
+    "nextImage": "Next image"
+  },
+  "footer": {
+    "copyright": "© {{year}} - Made by me"
+  }
+}

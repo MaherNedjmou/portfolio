@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import '../styles/projectModal.css';
 
@@ -15,6 +16,7 @@ interface ProjectModalProps {
 }
 
 const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose }) => {
+  const { t } = useTranslation()
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const nextImage = () => {
@@ -81,6 +83,10 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose })
     };
   }, [isOpen]);
 
+  const localizedTitle = project
+    ? t(`projects.data.${project.id}.title`, { defaultValue: project.title })
+    : ''
+
   if (!isOpen || !project) return null;
 
   return (
@@ -96,7 +102,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose })
         <button
           onClick={onClose}
           className="modal-close-btn"
-          aria-label="Close modal"
+          aria-label={t('contact.closeModal')}
         >
           <X size={24} />
         </button>
@@ -105,7 +111,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose })
         <div className="modal-image-container">
           <img
             src={project.images[currentImageIndex]}
-            alt={`${project.title} - Image ${currentImageIndex + 1}`}
+            alt={`${localizedTitle} - Image ${currentImageIndex + 1}`}
             className="modal-image"
           />
 
@@ -115,7 +121,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose })
               <button
                 onClick={prevImage}
                 className="modal-nav-btn modal-nav-prev"
-                aria-label="Previous image"
+                aria-label={t('contact.previousImage')}
               >
                 <ChevronLeft size={24} />
               </button>
@@ -123,7 +129,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose })
               <button
                 onClick={nextImage}
                 className="modal-nav-btn modal-nav-next"
-                aria-label="Next image"
+                aria-label={t('contact.nextImage')}
               >
                 <ChevronRight size={24} />
               </button>

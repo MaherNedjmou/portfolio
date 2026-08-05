@@ -40,23 +40,28 @@ export const projectsData: Project[] = [
     },
     {
         id: 2,
-        title: 'Golden Spoon : Restaurant Website',
-        description:
-        'A fancy and responsive restaurant website featuring a menu, reservation system, and location map.',
-        image:
-        'https://res.cloudinary.com/dxostkajd/image/upload/v1755378435/Golden-spoon-logo_rhtkcx.png',
+        title: 'EduSense : AI-Based Automated Assessment and Feedback System for Teachers',
+        description: 'An AI-powered platform that automates the assessment and feedback process for teachers, providing insights and analytics to improve student learning outcomes.',
+        image: 'https://res.cloudinary.com/dxostkajd/image/upload/edusense-logo.jpg',
         images: [
-        'https://res.cloudinary.com/dxostkajd/image/upload/v1755378437/hero_n4l00o.png',
-        'https://res.cloudinary.com/dxostkajd/image/upload/v1755378437/menu_efptw1.png',
-        'https://res.cloudinary.com/dxostkajd/image/upload/v1755378441/reservation_nm7ku0.png',
-        'https://res.cloudinary.com/dxostkajd/image/upload/v1755378553/rating_octfi8.png'
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-1.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-2.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-3.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-4.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-5.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-6.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-7.png',
         ],
-        tags: ['Restaurant'],
+        tags: ['AI', 'Education', 'Assessment'],
         technologies: [
-        { name: 'HTML', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
-        { name: 'CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
-        { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' },
-        { name: 'PHP', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg' }
+        { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg' },
+        { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
+        { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
+        { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
+        { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
+        { name: 'Express', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg' },
+        { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg' },
+        { name: 'Redis', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg' }
         ]
     },
     {
@@ -90,6 +95,23 @@ export const projectsData: Project[] = [
     },
     {
         id: 4,
+        title: 'SoShop: E-commerce Template',
+        description: 'A modern e-commerce template built with React and Vanilla CSS.',
+        image: 'https://res.cloudinary.com/dxostkajd/image/upload/soshop-logo.jpg',
+        images: [
+        'https://res.cloudinary.com/dxostkajd/image/upload/v1785883404/soshop-1.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/soshop-2.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/soshop-3.png',
+        ],
+        tags: ['Template', 'E-commerce'],
+        technologies: [
+        { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
+        { name: 'CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
+        { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' }
+        ]
+    },
+    {
+        id: 5,
         title: 'Play To Speak : Language Learning Platform For Kids',
         description: 'A fun and interactive language learning platform designed for children to improve their hearing and speaking skills with games.',
         image:
@@ -109,7 +131,7 @@ export const projectsData: Project[] = [
         ]
     }, 
     {
-        id: 5,
+        id: 6,
         title: 'Coso-Assess: Internal Control System For Companies',
         description: 'An internal control system designed for companies to manage and monitor their control processes.',
         image: 'https://res.cloudinary.com/dxostkajd/image/upload/coso-assess-logo.png',
@@ -132,7 +154,7 @@ export const projectsData: Project[] = [
         ]
     },
     {
-        id: 6,
+        id: 7,
         title: 'Tassadaq : Charity Platform',
         description: 'A charity platform that connects donors with charitable organizations',
         image: 'https://res.cloudinary.com/dxostkajd/image/upload/tassadaq-logo.jpg',
@@ -150,36 +172,30 @@ export const projectsData: Project[] = [
         { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
         { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
         ]
-
     },
-    {
-        id: 7,
-        title: 'EduSense : AI-Based Automated Assessment and Feedback System for Teachers',
-        description: 'An AI-powered platform that automates the assessment and feedback process for teachers, providing insights and analytics to improve student learning outcomes.',
-        image: 'https://res.cloudinary.com/dxostkajd/image/upload/edusense-logo.jpg',
+        {
+        id: 8,
+        title: 'The Golden Spoon : Restaurant Website',
+        description:
+        'A fancy and responsive restaurant website featuring a menu, reservation system, and location map.',
+        image:
+        'https://res.cloudinary.com/dxostkajd/image/upload/v1755378435/Golden-spoon-logo_rhtkcx.png',
         images: [
-        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-1.png',
-        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-2.png',
-        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-3.png',
-        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-4.png',
-        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-5.png',
-        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-6.png',
-        'https://res.cloudinary.com/dxostkajd/image/upload/edusense-7.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/v1755378437/hero_n4l00o.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/v1755378437/menu_efptw1.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/v1755378441/reservation_nm7ku0.png',
+        'https://res.cloudinary.com/dxostkajd/image/upload/v1755378553/rating_octfi8.png'
         ],
-        tags: ['AI', 'Education', 'Assessment'],
+        tags: ['Restaurant'],
         technologies: [
-        { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg' },
-        { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
-        { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
-        { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
-        { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
-        { name: 'Express', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg' },
-        { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg' },
-        { name: 'Redis', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg' }
+        { name: 'HTML', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
+        { name: 'CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
+        { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' },
+        { name: 'PHP', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg' }
         ]
     },
     {
-        id: 8,
+        id: 9,
         title: 'Dinariflow: A Smart Finance Companion',
         description: 'A smart finance companion that helps users manage their finances and track expenses.',
         image: 'https://res.cloudinary.com/dxostkajd/image/upload/dinariflow-logo.jpg',
@@ -195,23 +211,6 @@ export const projectsData: Project[] = [
         { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
         { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
         { name: 'Zustand', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/zustand/zustand-original.svg' }
-        ]
-    },
-    {
-        id: 9,
-        title: 'SoShop: E-commerce Template',
-        description: 'A modern e-commerce template built with React and Vanilla CSS.',
-        image: 'https://res.cloudinary.com/dxostkajd/image/upload/soshop-logo.jpg',
-        images: [
-        'https://res.cloudinary.com/dxostkajd/image/upload/v1785883404/soshop-1.png',
-        'https://res.cloudinary.com/dxostkajd/image/upload/soshop-2.png',
-        'https://res.cloudinary.com/dxostkajd/image/upload/soshop-3.png',
-        ],
-        tags: ['Template', 'E-commerce'],
-        technologies: [
-        { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
-        { name: 'CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
-        { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' }
         ]
     },
 ];
