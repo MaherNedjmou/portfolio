@@ -2,14 +2,25 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import '../styles/about.css'
 import { FaFileDownload } from "react-icons/fa";
+import cvEn from '../../cv/cv-en.pdf'
+import cvFr from '../../cv/cv-fr.pdf'
+import cvAr from '../../cv/cv-ar.pdf'
+
+const cvByLanguage = {
+    en: cvEn,
+    fr: cvFr,
+    ar: cvAr,
+}
 
 const About = () => {
-  const { t } = useTranslation()
-  const stats = [
-    { value: 4, suffix: '+', label: t('about.stats.experience') },
-    { value: 10, suffix: '+', label: t('about.stats.projects') },
-    { value: 15, suffix: '+', label: t('about.stats.clients') },
-  ]
+    const { t, i18n } = useTranslation()
+    const language = i18n.resolvedLanguage?.split('-')[0] ?? 'en'
+    const cvUrl = cvByLanguage[language as keyof typeof cvByLanguage] ?? cvByLanguage.en
+    const stats = [
+        { value: 4, suffix: '+', label: t('about.stats.experience') },
+        { value: 10, suffix: '+', label: t('about.stats.projects') },
+        { value: 15, suffix: '+', label: t('about.stats.clients') },
+    ]
     const sectionRef = useRef(null)
     const contentRef = useRef(null)
     const statsRef = useRef(null)
@@ -52,7 +63,7 @@ const About = () => {
         const duration = 1500
         const startTime = performance.now()
 
-        const tick = (now : number) => {
+        const tick = (now: number) => {
             const progress = Math.min((now - startTime) / duration, 1)
             const eased = 1 - Math.pow(1 - progress, 3)
 
@@ -90,9 +101,10 @@ const About = () => {
                         </p>
 
                         <a
-                            href="/cv.pdf"
-                            download
+                            href={cvUrl}
                             className="about-cv-btn"
+                            target="_blank"
+                            rel="noopener noreferrer"
                         >
                             {t('about.downloadCV')}
                             <FaFileDownload />
