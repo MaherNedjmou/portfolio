@@ -102,16 +102,6 @@
     "question": "Have an idea you want to make it alive?",
     "title": "Better Call Maher",
     "location": "Constantine, Algeria",
-    "sendMessage": "Send Message",
-    "sending": "Sending...",
-    "messageSent": "Message Sent!",
-    "successMessage": "Thanks for reaching out! I'll get back to you soon.",
-    "placeholder": {
-      "name": "Your Name",
-      "email": "your.email@example.com",
-      "message": "Tell me about your project..."
-    },
-    "send": "Send",
     "closeModal": "Close modal",
     "previousImage": "Previous image",
     "nextImage": "Next image"

@@ -102,16 +102,6 @@
     "question": "Vous avez une idée que vous voulez concrétiser ?",
     "title": "Contactez Maher",
     "location": "Constantine, Algérie",
-    "sendMessage": "Envoyer un message",
-    "sending": "Envoi...",
-    "messageSent": "Message envoyé !",
-    "successMessage": "Merci de m'avoir contacté ! Je reviendrai vers vous bientôt.",
-    "placeholder": {
-      "name": "Votre nom",
-      "email": "votre.email@exemple.com",
-      "message": "Parlez-moi de votre projet..."
-    },
-    "send": "Envoyer",
     "closeModal": "Fermer la fenêtre",
     "previousImage": "Image précédente",
     "nextImage": "Image suivante"
