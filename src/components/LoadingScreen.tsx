@@ -35,7 +35,7 @@ const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
         onComplete: () => {
           setTimeout(onComplete, 200)
         }
-      }, '+=1.5')
+      }, '+=3')
 
   }, [onComplete])
 

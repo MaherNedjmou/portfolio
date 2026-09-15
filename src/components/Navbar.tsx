@@ -85,7 +85,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             <div className="menu-footer">
               <div className="menu-socials">
                 <a
-                  href="https://github.com/your-profile"
+                  href="https://github.com/MaherNedjmou"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="menu-social-icon"
@@ -94,7 +94,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                   <FaGithub />
                 </a>
                 <a
-                  href="https://linkedin.com/in/your-profile"
+                  href="https://www.linkedin.com/in/mahernedjmou"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="menu-social-icon"
@@ -103,7 +103,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                   <FaLinkedin />
                 </a>
                 <a
-                  href="https://wa.me/yourphonenumber"
+                  href="https://wa.me/+213798732861"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="menu-social-icon"
@@ -112,7 +112,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                   <IoLogoWhatsapp />
                 </a>
                 <a
-                  href="mailto:you@example.com"
+                  href="mailto:mahernedjmou@gmail.com"
                   className="menu-social-icon"
                   aria-label="Email"
                 >

@@ -74,9 +74,9 @@ const Contact = () => {
   };
 
   const socialLinks = [
-    { icon: FaGithub, href: 'https://github.com/your-username', label: 'GitHub' },
-    { icon: FaLinkedin, href: 'https://linkedin.com/in/your-profile', label: 'LinkedIn' },
-    { icon: IoLogoWhatsapp, href: 'https://wa.me/yourphonenumber', label: 'WhatsApp' },
+    { icon: FaGithub, href: 'https://github.com/MaherNedjmou', label: 'GitHub' },
+    { icon: FaLinkedin, href: 'https://www.linkedin.com/in/mahernedjmou', label: 'LinkedIn' },
+    { icon: IoLogoWhatsapp, href: 'https://wa.me/+213798732861', label: 'WhatsApp' },
     { icon: IoMdMail, href: 'mailto:mahernedjmou@gmail.com', label: 'Email' },
   ];
 
