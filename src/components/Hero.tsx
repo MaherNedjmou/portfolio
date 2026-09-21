@@ -52,14 +52,14 @@ const Hero = () => {
         requestAnimationFrame(() => {
             const heroImgContainer = document.querySelector(".hero-img-container") as HTMLElement | null;
             const heroImgLogo = document.querySelector(".hero-img-logo") as HTMLElement | null;
-            const heroImgCopy = document.querySelector(".hero-img-copy") as HTMLElement | null;
+            const scrollHint = document.querySelector(".scroll-hint") as HTMLElement | null;
             const fadeOverlay = document.querySelector(".fade-overlay") as HTMLElement | null;
             const svgOverlay = document.querySelector(".overlay") as HTMLElement | null;
             const overlayCopy = document.querySelector(".overlay-copy") as HTMLElement | null;
             const logoContainer = document.querySelector(".logo-container") as HTMLElement | null;
             const logoMask = document.getElementById("logoMask") as SVGPathElement | null;
 
-            if (!heroImgContainer || !logoMask || !overlayCopy || !heroImgLogo || !heroImgCopy || !fadeOverlay || !svgOverlay || !logoContainer) {
+            if (!heroImgContainer || !logoMask || !overlayCopy || !heroImgLogo || !scrollHint || !fadeOverlay || !svgOverlay || !logoContainer) {
                 console.warn('Critical hero elements missing');
                 return;
             }
@@ -76,7 +76,7 @@ const Hero = () => {
             // Set ALL initial states with GSAP immediately
             gsap.set('.hero', { opacity: 0 });
             gsap.set(heroImgContainer, { scale: 1.5, opacity: 1 });
-            gsap.set([heroImgLogo, heroImgCopy], { opacity: 1 });
+            gsap.set([heroImgLogo, scrollHint], { opacity: 1 });
             gsap.set(fadeOverlay, { opacity: 0 });
             gsap.set(svgOverlay, { scale: initialOverlayScale });
             gsap.set(overlayCopy, { scale: 1, opacity: 0 });
@@ -118,63 +118,63 @@ const Hero = () => {
 
             const h1Element = overlayCopy.querySelector('h1') as HTMLElement | null;
 
+            // Use faster scrub on mobile to reduce per-frame interpolation work
+            const isMobile = window.innerWidth <= 900 || ('ontouchstart' in window);
+
             const trigger = scrollTrigger.create({
                 trigger: ".hero",
                 start: "top top",
                 end: `${window.innerHeight * 1.7}px`,
                 pin: true,
                 pinSpacing: true,
-                scrub: 1,
+                scrub: isMobile ? true : 1,
                 refreshPriority: -1, // Refresh after other triggers
                 onUpdate: (self) => {
                     const scrollProgress = self.progress;
-                    const fadeOpacity = 1 - scrollProgress * (1 / 0.15);
 
-                    // Logo and copy fade logic
+                    // --- Logo & copy fade (progress 0 → 0.15) ---
                     if (scrollProgress < 0.15) {
-                        gsap.set([heroImgLogo, heroImgCopy], { opacity: fadeOpacity });
+                        const fadeOpacity = 1 - scrollProgress * (1 / 0.15);
+                        gsap.set([heroImgLogo, scrollHint], { opacity: fadeOpacity });
                     } else {
-                        gsap.set([heroImgLogo, heroImgCopy], { opacity: 0 });
+                        gsap.set([heroImgLogo, scrollHint], { opacity: 0 });
                     }
 
-                    // Container scaling and overlay logic
+                    // --- Container scale + SVG overlay + fade overlay (progress 0 → 0.85) ---
                     if (scrollProgress < 0.85) {
                         const normalizedProgress = scrollProgress * (1 / 0.85);
                         const heroImgContainerScale = 1.5 - 0.5 * normalizedProgress;
                         const overlayScale = initialOverlayScale * Math.pow(1 / initialOverlayScale, normalizedProgress);
-                        let fadeOverlayOpacity = 0;
+                        const fadeOverlayOpacity = scrollProgress >= 0.25
+                            ? Math.min(1, (scrollProgress - 0.25) * (1 / 0.4))
+                            : 0;
 
+                        // Batch into single gsap.set per element
                         gsap.set(heroImgContainer, { scale: heroImgContainerScale });
                         gsap.set(svgOverlay, { scale: overlayScale });
-
-                        if (scrollProgress >= 0.25) {
-                            fadeOverlayOpacity = Math.min(1, (scrollProgress - 0.25) * (1 / 0.4));
-                        }
-
                         gsap.set(fadeOverlay, { opacity: fadeOverlayOpacity });
                     }
 
-                    // Text reveal logic
+                    // --- Text reveal (progress 0.6 → 0.85) ---
                     if (h1Element) {
                         if (scrollProgress >= 0.6 && scrollProgress <= 0.85) {
                             const overlayCopyRevealProgress = (scrollProgress - 0.6) * (1 / 0.25);
-                            
+
                             const gradientSpread = 100;
                             const gradientBottomPosition = 240 - overlayCopyRevealProgress * 280;
                             const gradientTopPosition = gradientBottomPosition - gradientSpread;
                             const overlayCopyScale = 1.25 - 0.25 * overlayCopyRevealProgress;
-                            
+
                             h1Element.style.background = `linear-gradient(135deg, var(--dark-gray) 0%, var(--blue-sky) 25%, var(--gray-yellow-green) 50%, var(--gray-orange) 75%, var(--light-azure) 100%)`;
                             h1Element.style.backgroundClip = "text";
                             h1Element.style.webkitBackgroundClip = "text";
                             h1Element.style.color = "transparent";
-                            h1Element.style.maskImage = `linear-gradient(to bottom, transparent ${gradientTopPosition}%, black ${gradientBottomPosition}%, black 100%)`;
-                            h1Element.style.webkitMaskImage = `linear-gradient(to bottom, transparent ${gradientTopPosition}%, black ${gradientBottomPosition}%, black 100%)`;
-                            
-                            gsap.set(overlayCopy, {
-                                scale: overlayCopyScale,
-                                opacity: 1,
-                            });
+                            // Combine mask into one style write
+                            const maskValue = `linear-gradient(to bottom, transparent ${gradientTopPosition}%, black ${gradientBottomPosition}%, black 100%)`;
+                            h1Element.style.maskImage = maskValue;
+                            h1Element.style.webkitMaskImage = maskValue;
+
+                            gsap.set(overlayCopy, { scale: overlayCopyScale, opacity: 1 });
                         } else if (scrollProgress < 0.6) {
                             h1Element.style.background = "";
                             h1Element.style.backgroundClip = "";
@@ -227,15 +227,13 @@ const Hero = () => {
                 </div>
 
                 <img src={maher} alt="" loading="eager" />
+            </div>
 
-                <div className="hero-img-copy">
-                    <p>Scroll</p>
-                    <div className="scroll-arrow">
-                        <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
-                            <path d="M8 2L8 16M8 16L3 11M8 16L13 11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                    </div>
-                </div>
+            <div className="scroll-hint" id="scrollHint">
+                <span className="scroll-hint__text">Scroll</span>
+                <span className="scroll-hint__mouse">
+                    <span className="scroll-hint__wheel"></span>
+                </span>
             </div>
 
             <div className="fade-overlay">

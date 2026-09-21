@@ -32,9 +32,8 @@
     width: 250px;
     height: auto;
     z-index: 0;
-    will-change: opacity, transform, filter;
+    will-change: opacity;
     filter: drop-shadow(0 8px 32px rgba(0, 0, 0, 0.3));
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .hero-img-logo img {
@@ -43,48 +42,52 @@
     object-fit: contain;
 }
 
-.hero-img-copy {
+.scroll-hint {
     position: absolute;
-    bottom: 18%;
     left: 50%;
-    transform: translate(-50%, 0);
-    will-change: opacity, transform, filter;
-    z-index: 5;
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 50px;
-    padding: 7px 10px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    bottom: 40px;
+    transform: translateX(-50%);
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    z-index: 5;
+    color: rgba(255, 255, 255, 0.75);
+    pointer-events: none;
 }
 
-.hero-img-copy p {
-    font-size: 0.65rem;
+.scroll-hint__text {
+    font-family: "Inter", sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.75;
 }
 
-.scroll-arrow {
-    animation: bounceArrow 2s ease-in-out infinite;
+.scroll-hint__mouse {
+    width: 24px;
+    height: 38px;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 14px;
+    position: relative;
 }
 
-.scroll-arrow svg {
-    color: rgba(255, 255, 255, 0.8);
-    width: 12px;
-    height: 15px;
+.scroll-hint__wheel {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 4px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    animation: scrollWheel 1.6s ease-in-out infinite;
 }
 
-@keyframes bounceArrow {
-    0%, 20%, 50%, 80%, 100% {
-        transform: translateY(0);
-    }
-    40% {
-        transform: translateY(-4px);
-    }
-    60% {
-        transform: translateY(-2px);
-    }
+@keyframes scrollWheel {
+    0%   { opacity: 1; transform: translate(-50%, 0); }
+    60%  { opacity: 0; transform: translate(-50%, 14px); }
+    100% { opacity: 0; transform: translate(-50%, 0); }
 }
 
 .fade-overlay {
@@ -109,7 +112,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    shape-rendering: geometricPrecision;
+    shape-rendering: optimizeSpeed;
 }
 
 .logo-container {
@@ -120,7 +123,6 @@
     width: 250px;
     height: 200px;
     z-index: 2;
-    will-change: transform;
 }
 
 .overlay-copy {
@@ -150,6 +152,10 @@
     }
     .overlay-copy {
         width: 90%;
+    }
+
+    .scroll-hint {
+        bottom: 24px;
     }
 }
 
