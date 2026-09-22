@@ -4,7 +4,7 @@ import { FaLinkedin, FaGithub } from "react-icons/fa6";
 import { IoLogoWhatsapp } from "react-icons/io";
 import { IoMdMail } from "react-icons/io";
 import { MdMyLocation } from "react-icons/md";
-import contact_img from '../assets/contact_pfp.png';
+import contact_img from '../assets/contact_pfp.avif';
 import '../styles/contact.css';
 
 const Contact = () => {

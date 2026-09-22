@@ -61,7 +61,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
     <>
       {/* Navbar */}
       <nav className="navbar">
-        <button onClick={toggleMenu} className="navbar-toggle">
+        <button onClick={toggleMenu} className="navbar-toggle" aria-label="Toggle Menu">
           {isMenuOpen ? <IoCloseOutline size={26} /> : <IoMenuOutline size={26} />}
         </button>
       </nav>

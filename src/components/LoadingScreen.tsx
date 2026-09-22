@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import gsap from 'gsap'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo.avif'
 import loadingSVG from '../assets/loading.svg'
 
 import '../styles/loading.css'
