@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maher-nedjmou.vercel.app/sitemap.xml
