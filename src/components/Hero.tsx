@@ -230,7 +230,7 @@ const Hero = () => {
             </div>
 
             <div className="scroll-hint" id="scrollHint">
-                <span className="scroll-hint__text">Scroll</span>
+                <span className="scroll-hint__text">{t('hero.scroll')}</span>
                 <span className="scroll-hint__mouse">
                     <span className="scroll-hint__wheel"></span>
                 </span>
