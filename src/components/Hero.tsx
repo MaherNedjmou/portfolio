@@ -1,17 +1,17 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import logo from '../assets/logo.avif'
 import bg from '../assets/maher_hero_bg.avif'
 import maher from '../assets/maher_hero_pr.avif'
 import { logoData } from '../assets/logo'
 import gsap from 'gsap'
-import scrollTrigger from 'gsap/ScrollTrigger'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import "../styles/hero.css"
 
+gsap.registerPlugin(ScrollTrigger)
 
 const Hero = () => {
     const { t } = useTranslation()
-    const initialized = useRef(false);
     
     // Use useLayoutEffect to set initial styles before paint
     useLayoutEffect(() => {
@@ -36,20 +36,13 @@ const Hero = () => {
     }, []);
     
     useEffect(() => {
-        if (initialized.current) return;
-        initialized.current = true;
-
-        // Custom debounce function with proper typing
-        const debounce = (func: (...args: any[]) => void, wait: number) => {
-            let timeout: number;
-            return (...args: any[]) => {
-                clearTimeout(timeout);
-                timeout = window.setTimeout(() => func(...args), wait);
-            };
-        };
+        let frameId = 0;
+        let resizeTimeout: number | undefined;
+        let resizeHandler: (() => void) | undefined;
+        let trigger: ReturnType<typeof ScrollTrigger.create> | null = null;
 
         // Wait for next frame to ensure DOM is ready
-        requestAnimationFrame(() => {
+        frameId = requestAnimationFrame(() => {
             const heroImgContainer = document.querySelector(".hero-img-container") as HTMLElement | null;
             const heroImgLogo = document.querySelector(".hero-img-logo") as HTMLElement | null;
             const scrollHint = document.querySelector(".scroll-hint") as HTMLElement | null;
@@ -65,13 +58,6 @@ const Hero = () => {
             }
 
             const initialOverlayScale = 350;
-
-            // Kill any existing ScrollTriggers first
-            scrollTrigger.getAll().forEach(trigger => {
-                if (trigger.trigger === document.querySelector('.hero')) {
-                    trigger.kill();
-                }
-            });
 
             // Set ALL initial states with GSAP immediately
             gsap.set('.hero', { opacity: 0 });
@@ -121,14 +107,14 @@ const Hero = () => {
             // Use faster scrub on mobile to reduce per-frame interpolation work
             const isMobile = window.innerWidth <= 900 || ('ontouchstart' in window);
 
-            const trigger = scrollTrigger.create({
+            trigger = ScrollTrigger.create({
                 trigger: ".hero",
                 start: "top top",
                 end: `${window.innerHeight * 1.7}px`,
                 pin: true,
                 pinSpacing: true,
                 scrub: isMobile ? true : 1,
-                refreshPriority: -1, // Refresh after other triggers
+                refreshPriority: 1, // Refresh this upstream pin before downstream pinned sections.
                 onUpdate: (self) => {
                     const scrollProgress = self.progress;
 
@@ -191,13 +177,15 @@ const Hero = () => {
                 }
             });
 
-            // Handle resize events
-            const handleResize = debounce(() => {
-                setupLogoMask();
-                scrollTrigger.refresh();
-            }, 250);
+            resizeHandler = () => {
+                if (resizeTimeout !== undefined) window.clearTimeout(resizeTimeout);
+                resizeTimeout = window.setTimeout(() => {
+                    setupLogoMask();
+                    ScrollTrigger.refresh();
+                }, 250);
+            };
 
-            window.addEventListener('resize', handleResize);
+            window.addEventListener('resize', resizeHandler);
 
             // Now fade in hero after everything is set up
             gsap.to('.hero', { 
@@ -206,15 +194,15 @@ const Hero = () => {
                 ease: 'power2.out',
                 delay: 0.1
             });
-
-            // Cleanup function
-            return () => {
-                trigger.kill();
-                window.removeEventListener('resize', handleResize);
-                clearTimeout(handleResize as any);
-            };
         });
 
+        return () => {
+            window.cancelAnimationFrame(frameId);
+            trigger?.kill();
+            if (resizeHandler) window.removeEventListener('resize', resizeHandler);
+            if (resizeTimeout !== undefined) window.clearTimeout(resizeTimeout);
+            gsap.killTweensOf('.hero');
+        };
     }, []);
     
     return (

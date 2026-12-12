@@ -1,11 +1,16 @@
 .services-section {
     width: auto;
     height: auto;
+    min-height: 100vh;
     background-color: var(--black-bg);
     padding: 5rem 1rem;
+    display: flex;
+    align-items: center;
+    overflow: hidden; /* hides cards while they wait off-screen on the right */
 }
 
 .services-container {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -60,32 +65,35 @@
     text-shadow: 0 2px 4px rgba(100, 255, 218, 0.3);
 }
 
+/* Desktop: overlapping row, cards are positioned by GSAP */
 .services-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
+    display: flex;
+    justify-content: center;
+    padding-left: 1.5rem; /* compensates the negative margin on the cards */
 }
 
 .service-card {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    margin-left: -1.5rem; /* overlap between cards */
     background: var(--dark-gray);
     border: 1px solid var(--blue-sky);
     border-radius: 1rem;
-    padding: 1.75rem;
-    opacity: 0;
-    transition: opacity 0.7s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease, background 0.2s ease;
+    padding: 1.75rem 2.75rem 1.75rem 1.75rem; /* extra right padding so the next card never covers text */
+    box-shadow: -12px 0 30px rgba(0, 0, 0, 0.35);
+    transform-origin: bottom center;
+    will-change: transform;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
-}
-
-.services-grid.services-grid-animate .service-card {
-    opacity: 1;
-    transform: translateY(0);
+    /* only the individual `scale` property is transitioned, so it never fights GSAP's transform */
+    transition: scale 0.3s ease, border-color 0.3s ease, background 0.2s ease;
 }
 
 .service-card:hover {
-    transform: scale(1.5);
+    scale: 1.04;
 }
 
 .service-icon {
@@ -116,8 +124,21 @@
 
 /* Responsive Design */
 @media (max-width: 1024px) {
+    .services-section {
+        min-height: auto;
+    }
+
     .services-grid {
+        display: grid;
         grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        padding-left: 0;
+    }
+
+    .service-card {
+        margin-left: 0;
+        padding: 1.75rem;
+        box-shadow: none;
     }
 }
 
