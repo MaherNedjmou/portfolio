@@ -37,28 +37,28 @@ This portfolio highlights my work across web development and AI, featuring selec
 
 Clone the repository:
 
-\`\`\`bash
+```bash
 git clone https://github.com/MaherNedjmou/portfolio.git
 cd portfolio
-\`\`\`
+```
 
 Install dependencies:
 
-\`\`\`bash
+```bash
 npm install
-\`\`\`
+```
 
 Start the development server:
 
-\`\`\`bash
+```bash
 npm run dev
-\`\`\`
+```
 
 Build for production:
 
-\`\`\`bash
+```bash
 npm run build
-\`\`\`
+```
 
 ---
 
