@@ -1,69 +1,69 @@
-# React + TypeScript + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Maher Nedjem Eddine SAAD AZZEM Portfolio
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+A personal portfolio showcasing my projects, technical skills, services, and experience in web development, data science, and artificial intelligence.
 
-## Expanding the ESLint configuration
+[Live Portfolio](https://maher-nedjmou.vercel.app)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+</div>
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Overview
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+This portfolio highlights my work across web development and AI, featuring selected projects, professional services, technical skills, and ways to get in touch.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Features
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Multilingual interface: English, French, and Arabic.
+- Responsive design and interactive animations.
+- Project showcase with detailed project views.
+- Skills and professional services sections.
+- Contact section and downloadable CV.
+- Smooth scrolling and animated transitions.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Tech Stack
+
+- **Frontend:** React 19, TypeScript, Vite
+- **Styling:** CSS, Tailwind CSS
+- **Animations:** GSAP, Framer Motion
+- **Scrolling:** Lenis
+- **Internationalization:** i18next, react-i18next
+- **Routing:** React Router
+
+## Getting Started
+
+Clone the repository:
+
+\`\`\`bash
+git clone https://github.com/MaherNedjmou/portfolio.git
+cd portfolio
+\`\`\`
+
+Install dependencies:
+
+\`\`\`bash
+npm install
+\`\`\`
+
+Start the development server:
+
+\`\`\`bash
+npm run dev
+\`\`\`
+
+Build for production:
+
+\`\`\`bash
+npm run build
+\`\`\`
+
+---
+
+<div align="center">
+
+**Designed and developed by Maher Nedjmou**
+
+</div>
